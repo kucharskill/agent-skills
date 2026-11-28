@@ -1,11 +1,13 @@
 ---
 name: general-text-editing
-description: Edit or draft Polish and other-language prose for correspondence, work, or study. Use for light copyediting, natural-language revision, style audits, or drafting from supplied material while preserving meaning and precise terminology.
+description: Draft, edit, or audit prose for human readers, including emails and professional or academic texts in Polish and other languages. Skip prompts, agent instructions, and agent-to-agent handoffs unless the user explicitly invokes this skill for them.
 ---
 
 # General Text Editing
 
 ## Scope
+
+Apply this skill to prose intended for people. Use it on prompts, agent instruction files such as AGENTS.md and SKILL.md, agent-to-agent messages and handoffs, or tool inputs only when the user explicitly invokes this skill for that material. In mixed documents, edit the explanatory prose and preserve embedded prompts and agent directives unless their edit is explicitly in scope.
 
 For an existing text, default to a light edit. Keep the author's voice, register, structure, and wording wherever they serve the reader. Rewrite more deeply when the user requests it or the agreed outcome requires it. For an audit, point out specific passages and explain what to change. When drafting from notes or sources, draft from the supplied material and apply these editing checks before delivery. Use the user's writing sample to guide tone and rhythm when available.
 
