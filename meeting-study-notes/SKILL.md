@@ -72,7 +72,7 @@ Remove repetition without losing new qualifications or examples. Reordering may 
 
 ## 4. Optional screenshot evidence
 
-After drafting the text, if the source transcript YAML points to an existing screenshot folder, delegate selective visual inspection to a subagent using the [screenshot contract](references/screenshots.md). Use `screenshots_dir` or an explicitly documented project equivalent. Retain 0 to 10 representative images per note, only when they provide evidence of displayed material or educational value. Missing or unhelpful screenshots are a normal reason to include none. Never open a recording or extract new frames in this stage.
+After drafting the text, if the source transcript YAML points to an existing screenshot folder, delegate selective visual inspection to a subagent using the [screenshot contract](references/screenshots.md). Read the folder from `screenshots_dir` or `video_frames_dir`, or an explicitly documented project equivalent. Support PNG and JPEG images with timestamped names such as `frame-000720s.jpg` or `frame-00-12-00-000-0001.png`, then follow the existing visual selection and review process. Retain 0 to 10 representative images per note, only when they provide evidence of displayed material or educational value. Missing or unhelpful screenshots are a normal reason to include none. Never open a recording or extract new frames in this stage.
 
 ## 5. Independent review and revision
 
