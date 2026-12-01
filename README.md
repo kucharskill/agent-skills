@@ -8,7 +8,6 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | --- | --- | --- |
 | [Meeting Study Notes](meeting-study-notes/SKILL.md) | Detailed educational notes from lectures, exercises, seminars, and discussions, with staged reading and independent review | Experimental |
 | [Email Handling](email-handling/SKILL.md) | Mail search, previews, drafts, organization, and explicit approval before sending | Experimental |
-| [Meeting Video Frames](meeting-video-frames/SKILL.md) | Sparse, visually deduplicated screenshots from meeting recordings, saved to identifiable temporary folders without content analysis | Experimental |
 | [Standardize Agent Layout](standardize-agent-layout/SKILL.md) | Set up and gradually migrate shared agent instructions and skills across coding clients | Experimental |
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
 
@@ -62,34 +61,6 @@ Message text can be developed in chat. Sending requires a final preview and expl
 The helper uses Node.js built-ins without npm dependencies. Markdown preview loads pinned markdown-it from a CDN; without it, the editor shows plain text. The skill does not include mail credentials or call a mail service itself. Email language follows the user's request; repository instructions and default editor labels are English. Private messages, attachments, and rendered drafts stay outside this repository.
 
 Run the synthetic helper checks with `node tests/email-handling.cjs`. They generate test HTML under `.tmp/` without accessing a mailbox or sending messages.
-
-## Meeting Video Frames
-
-Provide a local meeting video and request screenshot extraction:
-
-> Use $meeting-video-frames on recordings/session.mp4. Extract screenshots and report their location without analyzing the recording.
-
-Requires Node.js 18+ and system FFmpeg and FFprobe on PATH. No npm packages, Python, transcription service, or network access are needed.
-
-```sh
-node meeting-video-frames/scripts/extract_frames.js recordings/session.mp4
-```
-
-Sampling uses approximately 20 candidates for shorter recordings, with a minimum one-second interval. Recordings lasting at least 20 minutes are sampled once per minute. One FFmpeg process decodes the recording, samples frames with select, removes similar consecutive samples with mpdecimate, and saves full-resolution JPEGs. A return to an earlier slide after a different one is retained. There are no JavaScript image comparisons, repeated extraction processes, or filename-renaming steps. The whole video is decoded; sparse output does not guarantee a faster run.
-
-The command prints JSON containing the absolute output directory, manifest, log, counts, and cache status. Results use the OS temporary directory, including Windows TEMP, under `meeting-video-frames/<parent>--<video-name>--<path-id>/<source-version-and-settings-id>/`. The manifest associates each screenshot with the complete source path and its source-relative time. FFmpeg directly names images such as `frame-000060s.jpg` using -frame_pts 1 and a one-second encoder time base. Names round to whole seconds; source_seconds in the manifest preserves the finer timestamp reported by FFmpeg. Times start at the first decoded video frame, so transcript comparison requires the same recording version and consideration of any audio/video start offset. Completed results are reused; missing images are regenerated. A source or settings change gets a separate directory. Source identity uses path, size, and modification time rather than a full-content hash.
-
-The skill does not view images, perform OCR, summarize recordings, or choose illustrations. Later analysis or copying images into notes requires a separate request. Visual similarity is a heuristic: small slide changes can be missed and moving overlays may produce extra images. Sparse sampling can miss slides between samples. TEMP is disposable; request permanent copies when needed. Private images, manifests, and logs do not belong in this repository.
-
-## Verification
-
-Run the synthetic FFmpeg integration checks from the repository:
-
-```sh
-node tests/meeting-video-frames.cjs
-```
-
-Fixtures stay under .tmp/; generated extraction artifacts use the OS temporary directory. Checks cover deduplication, second-based filenames, fractional timestamps, long-recording sampling, cache reuse and repair, input errors, and module compatibility.
 
 ## Scope and limitations
 
