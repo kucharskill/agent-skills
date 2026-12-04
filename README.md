@@ -6,6 +6,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 
 | Skill | Purpose | Status |
 | --- | --- | --- |
+| [ArtCraft MCP Only](artcraft-mcp-only/SKILL.md) | Restrict ArtCraft application work to the installed MCP tools | Local execution policy |
 | [Meeting Study Notes](meeting-study-notes/SKILL.md) | Detailed educational notes from lectures, exercises, seminars, and discussions, with staged reading and independent review | Experimental |
 | [Email Handling](email-handling/SKILL.md) | Mail search, previews, drafts, organization, and explicit approval before sending | Experimental |
 | [Standardize Agent Layout](standardize-agent-layout/SKILL.md) | Set up and gradually migrate shared agent instructions and skills across coding clients | Experimental |
