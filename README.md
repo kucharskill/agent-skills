@@ -36,7 +36,7 @@ If transcript YAML contains `screenshots_dir` (or a documented project equivalen
 
 In a shared notes directory, copied assets go in `<note-stem>_img/`; in a directory dedicated to one note, they go in `img/`. Markdown uses relative links to these durable copies, never links into a temporary screenshot cache.
 
-Working manifests, extraction ledgers, and review reports stay under the consuming project's `.tmp/`. Original transcripts remain unchanged. Private transcripts and generated student notes do not belong in this repository.
+Working manifests, extraction ledgers, and review reports share one source-specific workspace. Follow the consuming project's temporary-file convention, such as project `.tmp/`, and reuse an existing appropriate temporary folder for the same recording or transcript, including one in system TEMP. If neither exists, create an identifiable source-specific subfolder in the OS temporary directory. Do not create parallel workspaces for separate processing stages. Original transcripts remain unchanged. Private transcripts and generated student notes do not belong in this repository.
 
 ### Requirements and helper commands
 
