@@ -74,7 +74,11 @@ Remove repetition without losing new qualifications or examples. Reordering may 
 
 After drafting the text, if the source transcript YAML points to an existing screenshot folder, delegate selective visual inspection to a subagent using the [screenshot contract](references/screenshots.md). Read the folder from `screenshots_dir` or `video_frames_dir`, or an explicitly documented project equivalent. Support PNG and JPEG images with timestamped names such as `frame-000720s.jpg` or `frame-00-12-00-000-0001.png`, then follow the existing visual selection and review process. Retain 0 to 10 representative images per note, only when they provide evidence of displayed material or educational value. Missing or unhelpful screenshots are a normal reason to include none. Never open a recording or extract new frames in this stage.
 
-## 5. Independent review and revision
+## 5. Integrated prose editing
+
+Before final review, apply the global `general-text-editing` skill using the [editing integration](references/editing.md). Read its installed instructions in the current task; if absent, install only that skill from its specified Git source under the authorization described there. Editing remains part of this workflow, with source fidelity and educational usefulness taking precedence over generic style heuristics.
+
+## 6. Independent review and revision
 
 Before declaring the note ready, assign a fresh subagent the [review task](references/review.md). Neither the extractor nor the writer may be the only reviewer. Provide source chunks, manifest, ledgers, draft, and any selected images with their visual-selection record, without an expected verdict or your own suspected-error list.
 
