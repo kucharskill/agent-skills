@@ -80,7 +80,7 @@ After drafting the text, if the source transcript YAML points to an existing scr
 
 ## 5. Integrated prose editing
 
-Before final review, apply the global `general-text-editing` skill using the [editing integration](references/editing.md). Read its installed instructions in the current task; if absent, install only that skill from its specified Git source under the authorization described there. Editing remains part of this workflow, with source fidelity and educational usefulness taking precedence over generic style heuristics.
+Before final review, apply the global `$general-text-editing` skill using the [editing integration](references/editing.md). Read its installed instructions in the current task; if absent, install only that skill from its specified Git source under the authorization described there. Editing remains part of this workflow, with source fidelity and educational usefulness taking precedence over generic style heuristics.
 
 ## 6. Independent review and revision
 
