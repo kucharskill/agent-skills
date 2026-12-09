@@ -1,6 +1,6 @@
 ---
 name: tworzenie-skilli
-description: Create substantive content for new skills and update selected skills at the user's request. Before every use of $claudeception, read and apply this skill first to establish the permitted scope and consent for changes.
+description: Create substantive content for new skills and update selected authored skills at the user's request.
 ---
 
 # Skill Content Creation
