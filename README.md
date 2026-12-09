@@ -6,6 +6,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 
 | Skill | Purpose | Status |
 | --- | --- | --- |
+| [Skill Content Creation](tworzenie-skilli/SKILL.md) | Create and update selected authored skills on request; establish scope before Claudeception | Explicit invocation |
 | [ArtCraft MCP Only](artcraft-mcp-only/SKILL.md) | Restrict ArtCraft application work to the installed MCP tools | Local execution policy |
 | [Meeting Study Notes](meeting-study-notes/SKILL.md) | Detailed educational notes from lectures, exercises, seminars, and discussions, with staged reading and independent review | Experimental |
 | [Email Handling](email-handling/SKILL.md) | Mail search, previews, drafts, organization, and explicit approval before sending | Experimental |

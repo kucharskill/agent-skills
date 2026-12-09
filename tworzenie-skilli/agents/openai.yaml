@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tworzenie skilli"
+  short_description: "Create and update substantive skill content"
+  default_prompt: "Use $tworzenie-skilli to create or update the selected skill's substantive content."
+policy:
+  allow_implicit_invocation: false
