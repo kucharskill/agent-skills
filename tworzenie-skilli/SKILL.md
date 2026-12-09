@@ -15,7 +15,7 @@ Run on explicit user request, without activation hooks. Focus on the substantive
 
 ## Using Claudeception
 
-Read this skill before invoking [$claudeception](../claudeception/SKILL.md). Use its extraction method when the authorized task involves reusable knowledge discovered during work: retain verified findings with clear trigger conditions, and check for overlap before creating new content. If Claudeception is unavailable, report that and use the available skill-authoring guidance.
+After applying this skill, read the complete [Claudeception SKILL.md](https://github.com/blader/Claudeception/blob/main/SKILL.md) as reference material, using the maintained local source path configured in the applicable agent instructions when available. It does not need an active skill installation. Read its linked supporting files only when relevant. Use its extraction method when the authorized task involves reusable knowledge discovered during work: retain verified findings with clear trigger conditions, and check for overlap before creating new content. If Claudeception is unavailable, report that and use the available skill-authoring guidance.
 
 Claudeception does not expand the authorized scope. Its suggestions to update, cross-link or deprecate existing skills apply only to selected authored skills. Do not follow its default output paths when they conflict with the project's established source and installation layout.
 
