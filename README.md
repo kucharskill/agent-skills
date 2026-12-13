@@ -12,7 +12,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Email Handling](email-handling/SKILL.md) | Mail search, previews, drafts, organization, and explicit approval before sending | Experimental |
 | [Standardize Agent Layout](standardize-agent-layout/SKILL.md) | Set up and gradually migrate shared agent instructions and skills across coding clients | Experimental |
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
-| [Animated Explainers](animated-explainers/SKILL.md) | Create short animated videos or interactive HTML walkthroughs that teach a concept or procedure | Experimental |
+| [Animated Explainers](animated-explainers/SKILL.md) | Create short explainer videos, animated HTML walkthroughs and interactive 3D training simulations | Experimental |
 
 ## Installation
 
@@ -67,17 +67,21 @@ Run the synthetic helper checks with `node tests/email-handling.cjs`. They gener
 
 ## Animated Explainers
 
-Use [`$animated-explainers`](animated-explainers/SKILL.md) to create or revise a short animation with a specific teaching goal.
+Use [`$animated-explainers`](animated-explainers/SKILL.md) to create or revise an animation or interactive simulation with a specific teaching or assessment goal.
 
 > Use $animated-explainers to make a 30-second silent MP4 showing how a pulley changes the direction of a force. Keep the rope and load in view and label each change as it happens.
 
-Ask for interactive HTML when learners should control the steps themselves. General questions, tool comparisons and unrelated animation or simulation work fall outside this skill's scope.
+Ask for interactive HTML when learners should control the steps themselves. General questions, tool comparisons and unrelated games, animations or simulations fall outside this skill's scope.
+
+> Build an interactive 3D lesson about a two-speed fan. Show its controls and blades side by side. Let learners select low speed, then high speed, then stop. Check the sequence and let them reset the exercise.
 
 ### Helper skills
 
-The skill checks all four helpers once per task. If any are missing, the agent asks once which ones to install globally for your user account across projects. It installs only the skills you approve and can continue with the helpers already available.
+The agent checks the four core helpers once per task. For interactive 3D lessons or exercises that depend on state, it includes only the specialists needed for the requested work. It lists missing skills in one question and installs only those you approve globally for your user account across projects. It can continue with the helpers already available.
 
 The agent reports a missing system tool only when a selected skill needs it for the requested work. It identifies the tool, the skill and the affected step without asking to install the tool or installing it. Project libraries stay local to the project under its dependency rules.
+
+#### Core helpers
 
 | Skill and source | When to use it | Limits and setup |
 | --- | --- | --- |
@@ -88,9 +92,30 @@ The agent reports a missing system tool only when a selected skill needs it for 
 
 HyperFrames includes guides for [explainers](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/explainer.md), [3D scenes](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/3d.md), [storyboards](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/storyboard.md), [story structure](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/story.md) and [review](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/review.md). These come with the skill.
 
+#### Specialists for interactive lessons
+
+The [Three.js collection](https://github.com/CloudAI-X/threejs-skills) provides guidance for individual rendering tasks. [Stately's XState v5 skill](https://github.com/statelyai/skills/tree/main/skills/xstate-v5) covers the logic behind an exercise. Installing a skill adds instructions only. Keep the project's existing libraries and check version compatibility before applying examples.
+
+| Skill and source | When to use it | Limits and checks |
+| --- | --- | --- |
+| [`$threejs-fundamentals`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-fundamentals) | Set up cameras, transforms and scene hierarchies. | Reuse the existing renderer when adding a view. |
+| [`$threejs-interaction`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-interaction) | Map pointer or touch input to a 3D control. | Compute picking coordinates relative to the active viewport. |
+| [`$threejs-animation`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-animation) | Animate moving parts and blend clips. | Keep scoring independent of playback speed. |
+| [`$threejs-lighting`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-lighting) | Light the scene and tune shadows. | Check that controls stay legible in each view. |
+| [`$threejs-materials`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-materials) | Distinguish surface finishes and indicator states. | Verify that active and inactive states remain distinguishable. |
+| [`$threejs-loaders`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-loaders) | Import models, textures and environments. | Match decoders to the asset format. |
+| [`$threejs-react-three-fiber`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-react-three-fiber) | Build scene components and manage their lifecycle in React. | Use only in a React Three Fiber project. |
+| [`$threejs-asset-pipeline`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-asset-pipeline) | Validate or compress glTF assets before loading. | Preserve node names and pivots used for interaction. |
+| [`$threejs-performance`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-performance) | Diagnose slow frames, excessive draw calls or memory use. | Measure the affected scene before optimizing. |
+| [`$threejs-geometry`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-geometry) | Build custom geometry for selectable parts. | Reuse suitable model geometry when available. |
+| [`$threejs-textures`](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-textures) | Map labels, symbols and surface images to meshes. | Check orientation and legibility at the target resolution. |
+| [`$xstate-v5`](https://github.com/statelyai/skills/tree/main/skills/xstate-v5) | Model device modes, transition conditions and multi-step assessment. | Use v5 patterns only in a compatible project. Simple toggles can use existing state. |
+
+In the fan exercise, the controls and blades reflect the same device state. Evaluate the learner's actions in order, even if the animation is still running. Test a correct sequence, a skipped step and a reset. A simple demonstration can use the existing application state without adding XState.
+
 ### Privacy and audio
 
-The skill directs the agent to render locally without a HeyGen account, set [`HYPERFRAMES_NO_TELEMETRY=1`](https://github.com/heygen-com/hyperframes/blob/main/packages/cli/src/commands/telemetry.ts) before launch and skip usage reporting. For an existing integration, confirm that its own process has telemetry disabled. The skill excludes installing or running local speech synthesizers such as Kokoro. Supply a recording for narration or use timed text.
+Use local assets and processing without account sign-ins or telemetry. For HyperFrames, the skill directs the agent to set [`HYPERFRAMES_NO_TELEMETRY=1`](https://github.com/heygen-com/hyperframes/blob/main/packages/cli/src/commands/telemetry.ts) before launch and skip usage reporting. For an existing integration, confirm that its own process has telemetry disabled. The skill excludes installing or running local speech synthesizers such as Kokoro. Supply a recording for narration or use timed text.
 
 ### Optional HyperFrames tools
 

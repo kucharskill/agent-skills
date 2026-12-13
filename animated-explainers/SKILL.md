@@ -1,24 +1,41 @@
 ---
 name: animated-explainers
-description: Use when the user asks to create or revise a short animated explainer video or animated HTML walkthrough that teaches a concept or shows a procedure step by step. Skip ordinary questions, tool research, planning alone, and animations or 3D simulations without an explicit teaching goal.
+description: Use when asked to create or revise a short animated explainer video, an animated HTML walkthrough or an interactive 3D simulation that teaches a concept or lets learners practice or demonstrate a procedure. Skip ordinary questions, tool research, planning alone and animations, games or simulations without an explicit teaching or assessment goal.
 ---
 
 # Animated Explainers
 
 ## Choose helpers
 
-Check all four identifiers against the installed skills once per task, even if only one seems relevant. If any are missing, list **all missing helpers together** and ask once which, if any, to install globally for the current user across projects. Install only the explicitly approved skills at that scope. Continue with available resources while awaiting a reply or after a refusal. Skip the question if all four are present.
+Check the four core helpers once per task. For interactive 3D lessons or exercises with state-dependent steps, also select only the relevant specialists below. Check installed skills, including those hidden from implicit discovery. Match each identifier to its source.
 
-These four helpers are configured for explicit invocation only (`policy.allow_implicit_invocation: false`). Once the user or the installation check confirms that a helper is installed, explicitly invoke the relevant helper by its `$`-prefixed identifier below and read its installed `SKILL.md`. Do not wait for implicit discovery. Installation approval alone does not request video production.
+If any core or selected specialist skills are missing, list **all of those missing skills together** and ask once per task which to install globally for the current user across projects. Install only explicitly approved skills. Continue with available resources while awaiting a reply or after a refusal. Skip the question when none are missing.
 
-Match the helper's source when names are similar. Apply only the parts that fit the requested output and the constraints below.
+Once the user or the installation check confirms availability, explicitly invoke each relevant helper by its `$`-prefixed identifier and read its installed `SKILL.md`. For helpers with `policy.allow_implicit_invocation: false`, check the installed path directly. Use only guidance that fits the requested output and the constraints below. Installation approval alone does not authorize production or additional dependencies.
+
+### Core helpers
 
 - [`$hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) for local HTML timelines and video rendering. Under `references/`, consult `types/explainer.md` for teaching, `types/3d.md` for spatial scenes, `story.md` for narrative, `storyboard.md` for shot planning and `review.md` for playback checks.
 - [`$interactive-explainers`](https://github.com/obahareth/skills-public/tree/main/interactive-explainers) for an interactive HTML version when requested.
 - [`$video-explainer`](https://github.com/petergyang/video-explainer/tree/main/skills/video-explainer) for motion graphics, illustrated animation or Three.js scenes. Set `Voice: none` to omit narration or supply an existing audio file.
 - [`$explainer-video`](https://github.com/mhuot/explainer-video-skill/tree/main/skills/explainer-video) for production planning, scripting and quality checks only. Skip its setup and narration pipeline.
 
+### Specialists for interactive lessons
+
+For a Three.js scene, select from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills/tree/main/skills) by the work required. Respect the project's renderer and installed versions.
+
+- Use `$threejs-fundamentals` for scene setup, cameras and transforms, `$threejs-geometry` for custom meshes and `$threejs-textures` for image maps and UVs.
+- Use `$threejs-interaction` for picking and controls, `$threejs-animation` for motion, `$threejs-lighting` for illumination and shadows and `$threejs-materials` for surface properties and indicators.
+- Use `$threejs-loaders` to import models, `$threejs-asset-pipeline` to validate or optimize glTF assets and `$threejs-performance` to investigate measured bottlenecks.
+- Use `$threejs-react-three-fiber` only for a React Three Fiber implementation. Keep plain Three.js projects free of React dependencies.
+
+Use [`$xstate-v5`](https://github.com/statelyai/skills/tree/main/skills/xstate-v5) for device modes, guarded transitions or sequence assessment when XState v5 fits the project. Check the installed major version first. Keep simple toggles in existing application state.
+
+Drive all views of a device from one state model. Evaluate learner actions in memory against the exercise rules independently of animation timing. Check a valid attempt, an incomplete or out-of-order attempt and a reset. Verify that controls, indicators and feedback agree across views.
+
 ## Local production
+
+Keep assets and processing local, without sign-ins or telemetry. Avoid adding packages when the existing stack supports the requested behavior.
 
 Check system tools only for the steps needed from a selected skill. If a required tool is unavailable, briefly name the missing tool, the skill and the affected step. Do not ask about installation or install the tool, even through a helper's setup script. Continue any unaffected work. Keep project libraries local to the project and follow its dependency rules.
 
