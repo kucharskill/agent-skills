@@ -75,7 +75,9 @@ Ask for interactive HTML when learners should control the steps themselves. Gene
 
 ### Helper skills
 
-The skill checks all four helpers once per task. If any are missing, it asks about them together and installs only the ones you approve. It uses relevant guidance from available helpers and can continue without the others. The helpers and rendering tools are distributed separately. Approving a skill does not authorize installing its runtime dependencies.
+The skill checks all four helpers once per task. If any are missing, the agent asks once which ones to install globally for your user account across projects. It installs only the skills you approve and can continue with the helpers already available.
+
+The agent reports a missing system tool only when a selected skill needs it for the requested work. It identifies the tool, the skill and the affected step without asking to install the tool or installing it. Project libraries stay local to the project under its dependency rules.
 
 | Skill and source | When to use it | Limits and setup |
 | --- | --- | --- |

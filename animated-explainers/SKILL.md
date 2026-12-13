@@ -7,7 +7,7 @@ description: Use when the user asks to create or revise a short animated explain
 
 ## Choose helpers
 
-Check all four identifiers against the installed skills once per task, even if only one seems relevant. If any are missing, list **all missing helpers together** and ask once which, if any, the user wants installed. Install only those explicitly approved. Approval covers the selected skills alone. Continue with available resources while awaiting a reply or after a refusal. Skip the question if all four are present.
+Check all four identifiers against the installed skills once per task, even if only one seems relevant. If any are missing, list **all missing helpers together** and ask once which, if any, to install globally for the current user across projects. Install only the explicitly approved skills at that scope. Continue with available resources while awaiting a reply or after a refusal. Skip the question if all four are present.
 
 Read the installed `SKILL.md` of each helper you need. Match its source when names are similar. Apply only the parts that fit the requested output and the constraints below.
 
@@ -17,6 +17,8 @@ Read the installed `SKILL.md` of each helper you need. Match its source when nam
 - [`$explainer-video`](https://github.com/mhuot/explainer-video-skill/tree/main/skills/explainer-video) for production planning, scripting and quality checks only. Skip its setup and narration pipeline.
 
 ## Local production
+
+Check system tools only for the steps needed from a selected skill. If a required tool is unavailable, briefly name the missing tool, the skill and the affected step. Do not ask about installation or install the tool, even through a helper's setup script. Continue any unaffected work. Keep project libraries local to the project and follow its dependency rules.
 
 Use local rendering with no HeyGen login or cloud upload. Before starting HyperFrames, set `HYPERFRAMES_NO_TELEMETRY=1` for the process and its children. For an existing integration, verify that telemetry is disabled before use. Never run `events --skill`, opt into reporting or send usage statistics. Skip any workflow that cannot honor these limits.
 
