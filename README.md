@@ -12,6 +12,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Email Handling](email-handling/SKILL.md) | Mail search, previews, drafts, organization, and explicit approval before sending | Experimental |
 | [Standardize Agent Layout](standardize-agent-layout/SKILL.md) | Set up and gradually migrate shared agent instructions and skills across coding clients | Experimental |
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
+| [Animated Explainers](animated-explainers/SKILL.md) | Create short animated videos or interactive HTML walkthroughs that teach a concept or procedure | Experimental |
 
 ## Installation
 
@@ -63,6 +64,35 @@ Message text can be developed in chat. Sending requires a final preview and expl
 The helper uses Node.js built-ins without npm dependencies. Markdown preview loads pinned markdown-it from a CDN; without it, the editor shows plain text. The skill does not include mail credentials or call a mail service itself. Email language follows the user's request; repository instructions and default editor labels are English. Private messages, attachments, and rendered drafts stay outside this repository.
 
 Run the synthetic helper checks with `node tests/email-handling.cjs`. They generate test HTML under `.tmp/` without accessing a mailbox or sending messages.
+
+## Animated Explainers
+
+Use [`$animated-explainers`](animated-explainers/SKILL.md) to create or revise a short animation with a specific teaching goal.
+
+> Use $animated-explainers to make a 30-second silent MP4 showing how a pulley changes the direction of a force. Keep the rope and load in view and label each change as it happens.
+
+Ask for interactive HTML when learners should control the steps themselves. General questions, tool comparisons and unrelated animation or simulation work fall outside this skill's scope.
+
+### Helper skills
+
+The skill checks all four helpers once per task. If any are missing, it asks about them together and installs only the ones you approve. It uses relevant guidance from available helpers and can continue without the others. The helpers and rendering tools are distributed separately. Approving a skill does not authorize installing its runtime dependencies.
+
+| Skill and source | When to use it | Limits and setup |
+| --- | --- | --- |
+| [`$hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) | Build a seekable HTML timeline, preview scenes and render video locally. | Local video export needs a working [HyperFrames runtime](https://github.com/heygen-com/hyperframes/tree/main/packages/cli). Use local assets and skip cloud features. |
+| [`$interactive-explainers`](https://github.com/obahareth/skills-public/tree/main/interactive-explainers) | Give learners controls to replay a step or change a parameter and observe the result. | Produces a browser experience. For offline use, avoid CDN dependencies and test with the network disabled. |
+| [`$video-explainer`](https://github.com/petergyang/video-explainer/tree/main/skills/video-explainer) by Peter Yang | Animate diagrams, illustrations or a moving camera in a Three.js scene. | Use `Voice: none` or supplied audio. Skip `--voice` setup. A 3D scene needs a compatible renderer. |
+| [`$explainer-video`](https://github.com/mhuot/explainer-video-skill/tree/main/skills/explainer-video) by mhuot | Plan the sequence, write the script and review the result. | Use the planning and review guidance only. The full pipeline expects local speech synthesis. |
+
+HyperFrames includes guides for [explainers](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/explainer.md), [3D scenes](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/3d.md), [storyboards](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/storyboard.md), [story structure](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/story.md) and [review](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/review.md). These come with the skill.
+
+### Privacy and audio
+
+The skill directs the agent to render locally without a HeyGen account, set [`HYPERFRAMES_NO_TELEMETRY=1`](https://github.com/heygen-com/hyperframes/blob/main/packages/cli/src/commands/telemetry.ts) before launch and skip usage reporting. For an existing integration, confirm that its own process has telemetry disabled. The skill excludes installing or running local speech synthesizers such as Kokoro. Supply a recording for narration or use timed text.
+
+### Optional HyperFrames tools
+
+These are outside the installation check. Choose [`hyperframes-registry`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) for reusable visual components, [`slideshow`](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) for a live presentation or [`remotion-to-hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) for porting an existing animation. None is installed automatically.
 
 ## Scope and limitations
 
