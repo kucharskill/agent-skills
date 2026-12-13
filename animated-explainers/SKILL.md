@@ -9,20 +9,9 @@ description: Use when the user asks to create or revise a short animated explain
 
 Check all four identifiers against the installed skills once per task, even if only one seems relevant. If any are missing, list **all missing helpers together** and ask once which, if any, to install globally for the current user across projects. Install only the explicitly approved skills at that scope. Continue with available resources while awaiting a reply or after a refusal. Skip the question if all four are present.
 
-These four helpers are configured for explicit invocation only (`policy.allow_implicit_invocation: false`). When the user confirms that a helper is installed, or the installation check confirms it, explicitly invoke the relevant helper by its `---
-name: animated-explainers
-description: Use when the user asks to create or revise a short animated explainer video or animated HTML walkthrough that teaches a concept or shows a procedure step by step. Skip ordinary questions, tool research, planning alone, and animations or 3D simulations without an explicit teaching goal.
----
+These four helpers are configured for explicit invocation only (`policy.allow_implicit_invocation: false`). Once the user or the installation check confirms that a helper is installed, explicitly invoke the relevant helper by its `$`-prefixed identifier below and read its installed `SKILL.md`. Do not wait for implicit discovery. Installation approval alone does not request video production.
 
-# Animated Explainers
-
-## Choose helpers
-
-Check all four identifiers against the installed skills once per task, even if only one seems relevant. If any are missing, list **all missing helpers together** and ask once which, if any, to install globally for the current user across projects. Install only the explicitly approved skills at that scope. Continue with available resources while awaiting a reply or after a refusal. Skip the question if all four are present.
-
- identifier below and read its installed `SKILL.md`. Do not wait for implicit discovery. Installation approval alone does not request video production.
-
-Read the installed `SKILL.md` of each helper you need. Match its source when names are similar. Apply only the parts that fit the requested output and the constraints below.
+Match the helper's source when names are similar. Apply only the parts that fit the requested output and the constraints below.
 
 - [`$hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) for local HTML timelines and video rendering. Under `references/`, consult `types/explainer.md` for teaching, `types/3d.md` for spatial scenes, `story.md` for narrative, `storyboard.md` for shot planning and `review.md` for playback checks.
 - [`$interactive-explainers`](https://github.com/obahareth/skills-public/tree/main/interactive-explainers) for an interactive HTML version when requested.
