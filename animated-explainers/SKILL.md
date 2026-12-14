@@ -26,6 +26,8 @@ For a Three.js scene, select from [CloudAI-X/threejs-skills](https://github.com/
 
 - Use `$threejs-fundamentals` for scene setup, cameras and transforms, `$threejs-geometry` for custom meshes and `$threejs-textures` for image maps and UVs.
 - Use `$threejs-interaction` for picking and controls, `$threejs-animation` for motion, `$threejs-lighting` for illumination and shadows and `$threejs-materials` for surface properties and indicators.
+- Use `$threejs-shaders` for procedural surfaces or custom glass and headlamp lens effects when built-in materials fall short.
+- Use `$threejs-postprocessing` for selective bloom or contrast adjustments. Compare frame times with and without each effect and keep labels and indicator states legible.
 - Use `$threejs-loaders` to import models, `$threejs-asset-pipeline` to validate or optimize glTF assets and `$threejs-performance` to investigate measured bottlenecks.
 - Use `$threejs-react-three-fiber` only for a React Three Fiber implementation. Keep plain Three.js projects free of React dependencies.
 
