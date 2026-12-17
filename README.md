@@ -11,6 +11,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Meeting Study Notes](meeting-study-notes/SKILL.md) | Detailed educational notes from lectures, exercises, seminars, and discussions, with staged reading and independent review | Experimental |
 | [Email Handling](email-handling/SKILL.md) | Mail search, previews, drafts, organization, and explicit approval before sending | Experimental |
 | [Standardize Agent Layout](standardize-agent-layout/SKILL.md) | Set up and gradually migrate shared agent instructions and skills across coding clients | Experimental |
+| [Project Structure Standards](project-structure-standards/SKILL.md) | Create a local Codex project or choose consistent names and paths for assets, prototypes, runs and releases. | Experimental |
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
 | [Animated Explainers](animated-explainers/SKILL.md) | Create short explainer videos, animated HTML walkthroughs and interactive 3D training simulations | Experimental |
 
@@ -19,6 +20,14 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 Copy the entire selected skill directory into your agent's supported skills location. For Codex, use the configured skills directory, commonly `~/.codex/skills/`. Keep references and scripts alongside SKILL.md. Other agents can use the instructions if they support this layout; delegation and discovery depend on the host.
 
 The repository and skill instructions are maintained in English. Generated notes follow the consuming project's language unless the user explicitly requests another language. Project-specific domain rules belong in that project.
+
+## Project Structure Standards
+
+> Use $project-structure-standards to create a new project for a training video.
+
+Choose a minimal layout or a local layout inspired by AYON. The skill asks for the missing setup details, including the destination, Git preference and project identity. Its optional Node.js helper creates a new folder and returns a link to open it in Codex.
+
+For naming advice, try “Where should I keep a new camera test for the same prototype?” The skill suggests a path without changing existing files.
 
 ## Meeting Study Notes
 
