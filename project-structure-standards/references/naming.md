@@ -14,6 +14,7 @@ Follow existing project conventions and tool-required names first. Use these def
 | --- | --- | --- |
 | A reusable source or asset | `assets/<category>/<name>.<ext>` | `assets/vehicles/city-bus.glb` |
 | A distinct technical approach | `prototypes/<NNN>-<approach>/` | `prototypes/002-threejs/` |
+| An optional runnable version of the same approach | `prototypes/<id>/v<NN>/` | `prototypes/002-threejs/v02/` |
 | A file tied to one implementation | `prototypes/<id>/<tool-specific-path>` | `prototypes/002-threejs/src/renderer.js` |
 | A retained trial of one approach | `runs/<id>/<YYYY-MM-DD>/<NNN>-<variant>/` | `runs/002-threejs/2026-03-08/001-night/` |
 | A retained trial without a prototype | `runs/<YYYY-MM-DD>/<NNN>-<variant>/` | `runs/2026-03-08/001-slower-voice/` |
@@ -24,6 +25,13 @@ Follow existing project conventions and tool-required names first. Use these def
 - Use the next unused three-digit sequence within the parent. Keep the same prototype ID, including its slug, in both trees. Increase the run number for changed parameters or inputs. Reserve a new prototype ID for a distinct approach. Use the local date the trial began. Never renumber previous work.
 - Keep a shared source in one place. Refer to it by a project-relative path. Put converted or tool-specific copies with their implementation. For saved comparisons, keep the relevant settings, prompt or seed and relative source references with the result. Single-use checks belong in `.tmp/`.
 - Use the project's release convention first. For media and documents, separate numbered revisions from trials. For software with a declared public API, follow [Semantic Versioning](https://semver.org/) where adopted, for example `1.2.0-rc.1` then `1.2.0`. Keep existing tag or release hosting workflows. A new export alone does not establish a release. Preserve issued versions.
+
+## Runnable prototype versions
+
+- Keep a single working directory by default. If versioning is requested from the start, begin with `prototypes/002-threejs/v01/`. For a new version, keep the same prototype ID and use the next number above the highest existing version, for example `prototypes/002-threejs/v02/`. Never overwrite or renumber a version when creating another.
+- For an existing unversioned implementation, preserve its working path as the first version. Create the new version separately as `v02/`, excluding the destination from the source copy. Move the original into `v01/` only on request, checking links and launch commands.
+- Start from the chosen baseline. Keep each version's code, configuration and entry point independent. Reference common assets from `assets/`. If an asset change would break the earlier version, give the changed asset a separate path. Keep generated output, caches and temporary files out of the copy.
+- Check that both versions launch independently, resolve their assets and leave the earlier behavior intact. Provide both launch paths and report any unverified checks. Record the version used for a retained run. Changing only inputs or parameters belongs in `runs/`. A prototype version does not imply a release.
 
 ## Apply the distinction
 

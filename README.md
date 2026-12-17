@@ -29,6 +29,8 @@ Choose a minimal layout or a local layout inspired by AYON. The skill asks for t
 
 For naming advice, try “Where should I keep a new camera test for the same prototype?” The skill suggests a path without changing existing files.
 
+To compare two working versions, ask “Keep v01 runnable and build v02 alongside it.” Before a major prototype redesign, the skill asks whether to update the current version or preserve it if you haven't already chosen. Routine fixes stay in the active version.
+
 ## Meeting Study Notes
 
 Provide a local UTF-8 Markdown or text transcript and an output destination. For example:

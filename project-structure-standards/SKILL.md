@@ -1,6 +1,6 @@
 ---
 name: project-structure-standards
-description: Set up a new local project in Codex or recommend names and locations for shared assets, prototypes, experiments, runs and releases. Includes an optional AYON-inspired folder layout.
+description: Set up a local project in Codex, organize assets, prototypes, runs and releases, or preserve runnable prototype versions when requested or planning a major redesign. Includes an optional AYON-inspired layout.
 ---
 
 # Project Structure Standards
@@ -12,6 +12,12 @@ Use the user's language. Distinguish a request to create a project from a questi
 For guidance, use the [naming guide](references/naming.md). Give the recommended relative path, one example and the rule that determines it. For a review, map existing names to proposed names and flag references that would break. Leave files in place.
 
 This skill sets conventions for assets, prototypes, experiments, versions and releases. Asking for a standard does not authorize generating content, moving files, selecting a winning run, publishing or deleting anything. If the user also requests an operation, keep that work within its own scope and follow the project's workflow.
+
+## Optional prototype versions
+
+For an authorized prototype change, honor the user's choice of version. An explicit request to keep the current prototype runnable and build another version is sufficient. Follow the [naming guide](references/naming.md#runnable-prototype-versions) without asking again.
+
+Otherwise, make routine fixes in the active version. Before a major UI or architecture redesign, experimental change to core behavior, or change that risks breaking a working prototype, ask once in the user's language, using the actual versions. For example, “Update v01 in place or keep it runnable and develop v02 alongside it?” Wait for the choice before editing. A question about options alone calls for advice only.
 
 ## Create a local project
 
@@ -33,7 +39,7 @@ Use this route only when the user requests a new project. Read the [naming guide
   ```
 
 - If Node.js is unavailable, create the same directories with exclusive creation. For an explicitly chosen existing empty directory, recheck emptiness including hidden entries and create only the required children. After any error inspect what exists before continuing. Never clean up an unfamiliar directory.
-- Write a short `AGENTS.md` in the project language. Record the name, purpose if supplied, identity label, Git choice, selected layout and applicable naming examples from the guide. Identify the shared sources, the location of retained trials and the disposable `.tmp/`. Keep a basic project minimal. Reuse existing conventions and avoid copying global rules.
+- Write a short `AGENTS.md` in the project language. Record the name, purpose if supplied, identity label, Git choice, selected layout and applicable naming examples from the guide. Identify the shared sources, the location of retained trials and the disposable `.tmp/`. Include a brief reminder to consult `$project-structure-standards` before major prototype changes or when the user requests a separate runnable version. Keep a basic project minimal. Reuse existing conventions and avoid copying global rules.
 - With Git enabled, initialize only the intended root, check the repository top level, and fill missing local `user.name` and `user.email` from the chosen identity. Preserve existing values and global settings. Exclude root `/.tmp/` from tracking. Follow the user's history policy. With Git disabled, skip Git commands. Project creation alone does not request remote setup or publication.
 - Verify the absolute root, directories, project instructions and requested Git settings. Keep temporary checks inside the project's `.tmp/`.
 
