@@ -183,3 +183,13 @@ This is an experimental workflow, not a guarantee that every detail is preserved
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+## Draft routing split
+
+| Parent | Primary result | Shared helpers |
+| --- | --- | --- |
+| games-and-3d | Game, procedural model, interactive scene or simulation | Selected Three.js specialists and XState v5 |
+| animated-explainers | Explanatory animation, film or teaching walkthrough | HyperFrames and explainer helpers; 3D specialists as needed |
+| reverse-engineering | Evidence about existing software, games or formats | REA, Craft Anything and REA Games |
+
+All three draft parents are explicit-only. Select the parent by the requested result, not the rendering technology or the fact that the subject is a game. Shared helpers have one maintained installation. This split is a local draft; it does not install or activate parents.

@@ -5,6 +5,10 @@ description: Use only when explicitly invoked to document authorized local softw
 
 # Reverse Engineering
 
+## Boundary with building and explaining
+
+Investigating an existing game belongs here, including its observed behavior, traces, packages and formats. Building a new game or interactive 3D scene belongs to $games-and-3d. Producing an explanation, teaching animation or walkthrough belongs to $animated-explainers. Pass verified findings between these tasks as evidence with coverage limits. A request to investigate does not authorize reconstruction or production.
+
 ## Scope and privacy
 
 Start only on an explicit request for `$reverse-engineering`. Establish the authorized artifact, the question, the permitted operations and the expected evidence. Resolve unclear scope before accessing private material. Limit work to understanding, compatibility and verification. Exclude protection bypasses, secret extraction and vulnerability discovery.

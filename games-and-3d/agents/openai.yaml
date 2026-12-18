@@ -1,0 +1,6 @@
+interface:
+  display_name: "Games and 3D"
+  short_description: "Build interactive games, procedural scenes and simulations"
+
+policy:
+  allow_implicit_invocation: false

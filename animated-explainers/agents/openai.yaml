@@ -1,3 +1,6 @@
 interface:
   display_name: "Animated Explainers"
-  short_description: "Create animated explainers and interactive 3D lessons"
+  short_description: "Plan and verify explanatory animations and teaching walkthroughs"
+
+policy:
+  allow_implicit_invocation: false

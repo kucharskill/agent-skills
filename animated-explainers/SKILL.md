@@ -1,6 +1,6 @@
 ---
 name: animated-explainers
-description: Use when asked to create or revise a short animated explainer video, an animated HTML walkthrough or an interactive 3D simulation that teaches a concept or lets learners practice or demonstrate a procedure. Skip ordinary questions, tool research, planning alone and animations, games or simulations without an explicit teaching or assessment goal.
+description: Use when creating or revising an explanatory animation, short explainer video or interactive teaching walkthrough. Select by the communication or teaching deliverable. For building a game or general interactive 3D application, use games-and-3d; for investigating existing software, use reverse-engineering.
 ---
 
 # Animated Explainers
@@ -20,20 +20,11 @@ Once the user or the installation check confirms availability, explicitly invoke
 - [`$video-explainer`](https://github.com/petergyang/video-explainer/tree/main/skills/video-explainer) for motion graphics, illustrated animation or Three.js scenes. Set `Voice: none` to omit narration or supply an existing audio file.
 - [`$explainer-video`](https://github.com/mhuot/explainer-video-skill/tree/main/skills/explainer-video) for production planning, scripting and quality checks only. Skip its setup and narration pipeline.
 
-### Specialists for interactive lessons
+### Shared 3D implementation
 
-For a Three.js scene, select from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills/tree/main/skills) by the work required. Respect the project's renderer and installed versions.
+For a spatial explanation, use only the relevant installed Three.js specialists through $games-and-3d when that parent is available. If it is not installed, read the needed installed specialist directly after checking its source and explicit-only policy; do not install another parent as a side effect. A teaching goal does not require Three.js: keep a simple HTML interaction or timeline when it explains the mechanism clearly.
 
-- Use `$threejs-fundamentals` for scene setup, cameras and transforms, `$threejs-geometry` for custom meshes and `$threejs-textures` for image maps and UVs.
-- Use `$threejs-interaction` for picking and controls, `$threejs-animation` for motion, `$threejs-lighting` for illumination and shadows and `$threejs-materials` for surface properties and indicators.
-- Use `$threejs-shaders` for procedural surfaces or custom glass and headlamp lens effects when built-in materials fall short.
-- Use `$threejs-postprocessing` for selective bloom or contrast adjustments. Compare frame times with and without each effect and keep labels and indicator states legible.
-- Use `$threejs-loaders` to import models, `$threejs-asset-pipeline` to validate or optimize glTF assets and `$threejs-performance` to investigate measured bottlenecks.
-- Use `$threejs-react-three-fiber` only for a React Three Fiber implementation. Keep plain Three.js projects free of React dependencies.
-
-Use [`$xstate-v5`](https://github.com/statelyai/skills/tree/main/skills/xstate-v5) for device modes, guarded transitions or sequence assessment when XState v5 fits the project. Check the installed major version first. Keep simple toggles in existing application state.
-
-Drive all views of a device from one state model. Evaluate learner actions in memory against the exercise rules independently of animation timing. Check a valid attempt, an incomplete or out-of-order attempt and a reset. Verify that controls, indicators and feedback agree across views.
+This skill owns narrative, storyboards, scene timing, readable labels and learner feedback. $games-and-3d owns scene architecture, procedural models, input, application state and performance. An educational game belongs primarily to $games-and-3d; invoke this skill only for its explanation or lesson layer. Studying an existing game's implementation belongs to $reverse-engineering.
 
 ## Local production
 
