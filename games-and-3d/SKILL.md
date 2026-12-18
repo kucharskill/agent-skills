@@ -1,0 +1,42 @@
+---
+name: games-and-3d
+description: Use when building or revising a game, procedural 3D model, interactive scene or simulation, including educational games. Owns geometry, interaction, state and performance. Use animated-explainers for explanation-led films and lessons, and reverse-engineering to investigate existing software or game behavior.
+---
+
+# Games and 3D
+
+## Route by the requested result
+
+Build the requested playable or interactive artifact using the project's existing engine and renderer. Establish the target platform, input methods, expected interactions and acceptance criteria from the request and current project. Do not select Three.js solely because this skill lists it.
+
+Use $animated-explainers for a narrative, storyboard, explainer film or teaching layer. Use $reverse-engineering for evidence about an existing application, game or file format. A request to build does not authorize inspecting another product, and inspection does not authorize rebuilding it. Mixed tasks can use more than one parent with a clear deliverable for each.
+
+## Select installed specialists
+
+Select only helpers required for the current work. Check each selected helper's installed path, SKILL.md name, source and agents/openai.yaml boolean policy.allow_implicit_invocation: false. Explicitly invoke its full $ identifier and read its instructions. Missing or conflicting policy is a maintenance issue; leave that helper unused and continue unaffected work. List all selected missing skills together once and request installation only when not already authorized. Do not install other skills or project dependencies as a side effect.
+
+For plain Three.js, choose from CloudAI-X/threejs-skills, skills/<identifier>:
+
+- $threejs-fundamentals: scene, camera, transforms and lifecycle.
+- $threejs-geometry: procedural meshes, topology and reusable components.
+- $threejs-materials and $threejs-textures: surface response, UVs and image maps.
+- $threejs-lighting: lighting, shadow budgets and visible indicators.
+- $threejs-interaction: picking, input and accessible controls.
+- $threejs-animation: transitions and moving components.
+- $threejs-shaders: effects that built-in materials cannot express.
+- $threejs-postprocessing: measured effects with readable controls and labels.
+- $threejs-loaders and $threejs-asset-pipeline: requested asset import and validation.
+- $threejs-performance: measured CPU, GPU and memory bottlenecks.
+- $threejs-react-three-fiber: only an existing or explicitly requested React Three Fiber stack.
+
+Use $xstate-v5 from statelyai/skills, skills/xstate-v5, for guarded transitions or complex sequences when XState v5 fits the project. Keep simple state in the existing model; the skill does not require adding XState. Shared specialists remain shared installations, not copies owned by each parent.
+
+## Build and verify
+
+1. Separate the state model from rendering and animation timing. Drive all views from the same authoritative state.
+2. Keep moving parts separate from static geometry and identify their pivots and interaction targets. Keep generated geometry reproducible.
+3. Implement input, reset and state feedback before visual polish. For assessment, evaluate actions against explicit rules independently of frame timing.
+4. Check a valid interaction, an invalid or out-of-order action, reset and repeated use. Check camera changes, picking, resize, keyboard access and resource disposal where applicable.
+5. Measure performance on the intended device or disclose the tested substitute. Add shaders, postprocessing or dependencies only when required by the agreed result. Report measured behavior and remaining limitations.
+
+Keep private assets and processing local, respect project dependency rules and use available MCP operations where required. Installing a skill is not permission to execute a game, download models, sign in, upload assets or enable telemetry.

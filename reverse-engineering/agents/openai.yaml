@@ -1,0 +1,6 @@
+interface:
+  display_name: "Reverse Engineering"
+  short_description: "Verify authorized software and file format observations"
+
+policy:
+  allow_implicit_invocation: true

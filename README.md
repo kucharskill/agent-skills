@@ -13,7 +13,10 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Standardize Agent Layout](standardize-agent-layout/SKILL.md) | Set up and gradually migrate shared agent instructions and skills across coding clients | Experimental |
 | [Project Structure Standards](project-structure-standards/SKILL.md) | Create a local Codex project or choose consistent names and paths for assets, prototypes, runs and releases. | Experimental |
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
-| [Animated Explainers](animated-explainers/SKILL.md) | Create short explainer videos, animated HTML walkthroughs and interactive 3D training simulations | Experimental |
+| [Animated Explainers](animated-explainers/SKILL.md) | Create explanatory animations, short videos and teaching walkthroughs | Experimental |
+| [Reverse Engineering](reverse-engineering/SKILL.md) | Verify authorized software behavior and local file formats using reproducible evidence | Task-based selection |
+
+| [Games and 3D](games-and-3d/SKILL.md) | Build games, procedural models, interactive scenes and simulations | Task-based selection |
 
 ## Installation
 
@@ -103,7 +106,21 @@ The agent reports a missing system tool only when a selected skill needs it for 
 
 HyperFrames includes guides for [explainers](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/explainer.md), [3D scenes](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/3d.md), [storyboards](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/storyboard.md), [story structure](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/story.md) and [review](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/review.md). These come with the skill.
 
-#### Specialists for interactive lessons
+For spatial explanations, use the relevant [Games and 3D](games-and-3d/SKILL.md) specialists. Games and 3D owns scene architecture, input, state and performance; Animated Explainers owns narrative, teaching and timing.
+
+### Privacy and audio
+
+Use local assets and processing without account sign-ins or telemetry. For HyperFrames, the skill directs the agent to set [`HYPERFRAMES_NO_TELEMETRY=1`](https://github.com/heygen-com/hyperframes/blob/main/packages/cli/src/commands/telemetry.ts) before launch and skip usage reporting. For an existing integration, confirm that its own process has telemetry disabled. The skill excludes installing or running local speech synthesizers such as Kokoro. Supply a recording for narration or use timed text.
+
+### Optional HyperFrames tools
+
+These are outside the installation check. Choose [`hyperframes-registry`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) for reusable visual components, [`slideshow`](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) for a live presentation or [`remotion-to-hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) for porting an existing animation. None is installed automatically.
+
+## Games and 3D
+
+Use this parent for a playable game, procedural model, interactive scene or simulation, including educational games. Keep input and application state independent of render timing. Select only helpers needed by the existing engine and renderer. An investigation of an existing game belongs to Reverse Engineering; an explanation-led film belongs to Animated Explainers.
+
+### Shared implementation helpers
 
 The [Three.js collection](https://github.com/CloudAI-X/threejs-skills) provides guidance for individual rendering tasks. [Stately's XState v5 skill](https://github.com/statelyai/skills/tree/main/skills/xstate-v5) covers the logic behind an exercise. Installing a skill adds instructions only. Keep the project's existing libraries and check version compatibility before applying examples.
 
@@ -126,13 +143,46 @@ The [Three.js collection](https://github.com/CloudAI-X/threejs-skills) provides 
 
 In the fan exercise, the controls and blades reflect the same device state. Evaluate the learner's actions in order, even if the animation is still running. Test a correct sequence, a skipped step and a reset. A simple demonstration can use the existing application state without adding XState.
 
-### Privacy and audio
+## Reverse Engineering
 
-Use local assets and processing without account sign-ins or telemetry. For HyperFrames, the skill directs the agent to set [`HYPERFRAMES_NO_TELEMETRY=1`](https://github.com/heygen-com/hyperframes/blob/main/packages/cli/src/commands/telemetry.ts) before launch and skip usage reporting. For an existing integration, confirm that its own process has telemetry disabled. The skill excludes installing or running local speech synthesizers such as Kokoro. Supply a recording for narration or use timed text.
+[`$reverse-engineering`](reverse-engineering/SKILL.md) coordinates private, authorized analysis of software and data formats. The agent can select it for requests to compare local packages, distinguish measurements from decompiler interpretations or test a proposed layout against independent samples.
 
-### Optional HyperFrames tools
+> Use $reverse-engineering on my synthetic record. Test the count and byte order, reject incomplete inputs and explain which results are still hypotheses.
 
-These are outside the installation check. Choose [`hyperframes-registry`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) for reusable visual components, [`slideshow`](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) for a live presentation or [`remotion-to-hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) for porting an existing animation. None is installed automatically.
+### Skills and availability
+
+This snapshot describes the checked environment. The parent allows task-based selection. Check availability again on the machine that will run it. Links point to the source revisions used to verify the identifiers.
+
+| Helper and source | Use | Availability and limits |
+| --- | --- | --- |
+| [`$reverse-engineer-anything`](https://github.com/morluto/rea/blob/f02dd242b30001d09dda5313781d3b3f83776ccc/.agents/skills/reverse-engineer-anything/SKILL.md) | Inventory and compare authorized artifacts. | Absent. The `rea` integration is available separately. Incomplete inventories limit comparisons. |
+| [`$craft-anything`](https://github.com/midasmatterhorn/artcraft-skills/blob/4849d8c78cf70dee6097b17c2345358e67c097a0/craft-anything/SKILL.md) | Review evidence and unanswered questions in an existing local session. | Installed from ArtCraft. Its invocation policy is unset, so the parent skips it pending an approved explicit-only deployment. Use only supported MCP operations. |
+| [`$rea-games`](https://github.com/erkamyaman/rea-games/blob/3c7b1d5973409b9f8d6c06d34962ce76383e4646/skills/rea-games/SKILL.md) | Compare known input and state traces for an owned test fixture. | Absent. The CLI is available separately. A passing case covers only that trace. The verifier may execute code. |
+
+Select only relevant helpers. Ask once about all missing selections before any installation. Installing a skill gives no permission to run a target, install a runtime or send data elsewhere.
+
+### Explicit invocation on updates
+
+Check parent and helper policies separately: parent allow_implicit_invocation is true, while each approved optional helper has the boolean false shown below. In each deployed `agents/openai.yaml`, the policy must be a YAML boolean.
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+Keep the upstream checkout intact. For an approved deployment, record the upstream revision, file hashes and separate policy checksum. Compare the deployment with the last known state first. Stage a fresh copy, preserve upstream UI metadata and merge only the approved policy into the deployed copy. If local edits or an upstream policy conflict appear, preserve the current files and report the conflict. After each update, verify the bare skill name, the boolean and the resolved path. The parent cannot enforce another skill's host settings by itself.
+
+### MCPHub availability
+
+The [operation table](reverse-engineering/SKILL.md#match-the-question-to-local-tools) maps tasks to exact names. MCPHub listed `rea` and `craft-anything` as MCP integrations and `ghidra`, `kaitai` and `rea-games` as CLI integrations. These names do not take a dollar sign. Catalog checks covered REA and Craft Anything. Version checks returned Ghidra 12.2, Kaitai Struct compiler 0.11 and REA Games 1.2.1. Only Kaitai processed the synthetic test. No game was opened.
+
+A launcher may contact a package registry even with a cached runtime. Check offline operation for both the launcher and the runtime before supplying private material. Keep reports and inputs local with telemetry disabled.
+
+### Synthetic format check
+
+The nine bytes `52 46 58 31 02 01 00 34 12` start with ASCII `RFX1`, followed by a one-byte count and that many little-endian unsigned 16-bit integers. For this fixture the exact length is `5 + 2 * count`. Require end of input after the final value.
+
+A Kaitai-generated parser with an explicit end-of-input check and an independent Python `struct` reader agreed on all seven cases. The original decoded to `[1, 4660]`. Swapping the final two bytes gave `[1, 13330]`. A zero count with no payload gave `[]`. Both readers rejected a wrong signature, a missing final byte, a count of three with only two values and an extra trailing byte. These observations apply only to this fixture.
 
 ## Scope and limitations
 
@@ -141,3 +191,13 @@ This is an experimental workflow, not a guarantee that every detail is preserved
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+## Parent selection
+
+| Parent | Primary result | Shared helpers |
+| --- | --- | --- |
+| games-and-3d | Game, procedural model, interactive scene or simulation | Selected Three.js specialists and XState v5 |
+| animated-explainers | Explanatory animation, film or teaching walkthrough | HyperFrames and explainer helpers; 3D specialists as needed |
+| reverse-engineering | Evidence about existing software, games or formats | REA, Craft Anything and REA Games |
+
+All three parents allow implicit invocation based on the requested task. Their optional helpers remain explicit-only and are selected through their $ identifiers. Select the parent by the requested result, not the rendering technology or the fact that the subject is a game. Shared helpers have one maintained installation. Install each desired parent separately; shared helper skills remain optional.
