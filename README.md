@@ -14,6 +14,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Project Structure Standards](project-structure-standards/SKILL.md) | Create a local Codex project or choose consistent names and paths for assets, prototypes, runs and releases. | Experimental |
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
 | [Animated Explainers](animated-explainers/SKILL.md) | Create short explainer videos, animated HTML walkthroughs and interactive 3D training simulations | Experimental |
+| [Reverse Engineering](reverse-engineering/SKILL.md) | Verify authorized software behavior and local file formats using reproducible evidence | Explicit invocation |
 
 ## Installation
 
@@ -133,6 +134,47 @@ Use local assets and processing without account sign-ins or telemetry. For Hyper
 ### Optional HyperFrames tools
 
 These are outside the installation check. Choose [`hyperframes-registry`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) for reusable visual components, [`slideshow`](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) for a live presentation or [`remotion-to-hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) for porting an existing animation. None is installed automatically.
+
+## Reverse Engineering
+
+[`$reverse-engineering`](reverse-engineering/SKILL.md) coordinates private, authorized analysis of software and data formats. Invoke it explicitly to compare local packages, distinguish measurements from decompiler interpretations or test a proposed layout against independent samples.
+
+> Use $reverse-engineering on my synthetic record. Test the count and byte order, reject incomplete inputs and explain which results are still hypotheses.
+
+### Skills and availability
+
+This snapshot describes the checked environment. The parent is a local draft with automatic invocation disabled. Check availability again on the machine that will run it. Links point to the source revisions used to verify the identifiers.
+
+| Helper and source | Use | Availability and limits |
+| --- | --- | --- |
+| [`$reverse-engineer-anything`](https://github.com/morluto/rea/blob/f02dd242b30001d09dda5313781d3b3f83776ccc/.agents/skills/reverse-engineer-anything/SKILL.md) | Inventory and compare authorized artifacts. | Absent. The `rea` integration is available separately. Incomplete inventories limit comparisons. |
+| [`$craft-anything`](https://github.com/midasmatterhorn/artcraft-skills/blob/4849d8c78cf70dee6097b17c2345358e67c097a0/craft-anything/SKILL.md) | Review evidence and unanswered questions in an existing local session. | Installed from ArtCraft. Its invocation policy is unset, so the parent skips it pending an approved explicit-only deployment. Use only supported MCP operations. |
+| [`$rea-games`](https://github.com/erkamyaman/rea-games/blob/3c7b1d5973409b9f8d6c06d34962ce76383e4646/skills/rea-games/SKILL.md) | Compare known input and state traces for an owned test fixture. | Absent. The CLI is available separately. A passing case covers only that trace. The verifier may execute code. |
+
+Select only relevant helpers. Ask once about all missing selections before any installation. Installing a skill gives no permission to run a target, install a runtime or send data elsewhere.
+
+### Explicit invocation on updates
+
+Check the parent and each approved helper separately. In each deployed `agents/openai.yaml`, the policy must be a YAML boolean.
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+Keep the upstream checkout intact. For an approved deployment, record the upstream revision, file hashes and separate policy checksum. Compare the deployment with the last known state first. Stage a fresh copy, preserve upstream UI metadata and merge only the approved policy into the deployed copy. If local edits or an upstream policy conflict appear, preserve the current files and report the conflict. After each update, verify the bare skill name, the boolean and the resolved path. The parent cannot enforce another skill's host settings by itself.
+
+### MCPHub availability
+
+The [operation table](reverse-engineering/SKILL.md#match-the-question-to-local-tools) maps tasks to exact names. MCPHub listed `rea` and `craft-anything` as MCP integrations and `ghidra`, `kaitai` and `rea-games` as CLI integrations. These names do not take a dollar sign. Catalog checks covered REA and Craft Anything. Version checks returned Ghidra 12.2, Kaitai Struct compiler 0.11 and REA Games 1.2.1. Only Kaitai processed the synthetic test. No game was opened.
+
+A launcher may contact a package registry even with a cached runtime. Check offline operation for both the launcher and the runtime before supplying private material. Keep reports and inputs local with telemetry disabled.
+
+### Synthetic format check
+
+The nine bytes `52 46 58 31 02 01 00 34 12` start with ASCII `RFX1`, followed by a one-byte count and that many little-endian unsigned 16-bit integers. For this fixture the exact length is `5 + 2 * count`. Require end of input after the final value.
+
+A Kaitai-generated parser with an explicit end-of-input check and an independent Python `struct` reader agreed on all seven cases. The original decoded to `[1, 4660]`. Swapping the final two bytes gave `[1, 13330]`. A zero count with no payload gave `[]`. Both readers rejected a wrong signature, a missing final byte, a count of three with only two values and an extra trailing byte. These observations apply only to this fixture.
 
 ## Scope and limitations
 
