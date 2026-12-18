@@ -155,7 +155,7 @@ Select only relevant helpers. Ask once about all missing selections before any i
 
 ### Explicit invocation on updates
 
-Check the parent and each approved helper separately. In each deployed `agents/openai.yaml`, the policy must be a YAML boolean.
+Check parent and helper policies separately: parent allow_implicit_invocation is true, while each approved optional helper has the boolean false shown below. In each deployed `agents/openai.yaml`, the policy must be a YAML boolean.
 
 ```yaml
 policy:
@@ -192,4 +192,4 @@ Licensed under the [MIT License](LICENSE).
 | animated-explainers | Explanatory animation, film or teaching walkthrough | HyperFrames and explainer helpers; 3D specialists as needed |
 | reverse-engineering | Evidence about existing software, games or formats | REA, Craft Anything and REA Games |
 
-All three draft parents are explicit-only. Select the parent by the requested result, not the rendering technology or the fact that the subject is a game. Shared helpers have one maintained installation. This split is a local draft; it does not install or activate parents.
+All three draft parents allow implicit invocation based on the requested task. Their optional helpers remain explicit-only and are selected through their $ identifiers. Select the parent by the requested result, not the rendering technology or the fact that the subject is a game. Shared helpers have one maintained installation. This split is a local draft; it does not install or activate parents.

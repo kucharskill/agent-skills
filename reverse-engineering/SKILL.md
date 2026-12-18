@@ -1,6 +1,6 @@
 ---
 name: reverse-engineering
-description: Use only when explicitly invoked to document authorized local software behavior, compare shipped artifacts or infer and validate a data format. Skip routine source review and general questions.
+description: Use when asked to investigate existing local software or games, compare shipped artifacts, document observed behavior or infer and validate a data format. Skip building new games, routine source review and general questions.
 ---
 
 # Reverse Engineering
@@ -11,7 +11,7 @@ Investigating an existing game belongs here, including its observed behavior, tr
 
 ## Scope and privacy
 
-Start only on an explicit request for `$reverse-engineering`. Establish the authorized artifact, the question, the permitted operations and the expected evidence. Resolve unclear scope before accessing private material. Limit work to understanding, compatibility and verification. Exclude protection bypasses, secret extraction and vulnerability discovery.
+Select this skill when the user requests investigation of existing software, games or formats; a literal `$reverse-engineering` mention is not required. Establish the authorized artifact, the question, the permitted operations and the expected evidence. Resolve unclear scope before accessing private material. Limit work to understanding, compatibility and verification. Exclude protection bypasses, secret extraction and vulnerability discovery.
 
 Work on a local copy. Preserve the original and record its version, byte length and SHA-256. Keep inputs, paths, output and evidence private. Use only approved local processing with telemetry and uploads disabled. Check whether a launcher downloads dependencies or forwards data before passing it private input. If isolation is uncertain, use synthetic fixtures and state what remains unverified. Do not execute an unknown artifact, sign in, share a sample or enable extra toolsets as a side effect of analysis.
 

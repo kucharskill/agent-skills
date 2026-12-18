@@ -3,4 +3,4 @@ interface:
   short_description: "Build interactive games, procedural scenes and simulations"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
