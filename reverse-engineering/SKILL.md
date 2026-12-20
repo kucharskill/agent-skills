@@ -11,32 +11,34 @@ Investigating an existing game belongs here, including its observed behavior, tr
 
 ## Scope and privacy
 
-Select this skill when the user requests investigation of existing software, games or formats; a literal `$reverse-engineering` mention is not required. Establish the authorized artifact, the question, the permitted operations and the expected evidence. Resolve unclear scope before accessing private material. Limit work to understanding, compatibility and verification. Exclude protection bypasses, secret extraction and vulnerability discovery.
+Start with this skill for investigations of existing software, games or formats, even when the user does not name it. Establish the authorized artifact, the question, the permitted operations and the expected evidence. Resolve unclear scope before accessing private material. Limit work to understanding, compatibility and verification. Exclude protection bypasses, secret extraction and vulnerability discovery.
 
-Work on a local copy. Preserve the original and record its version, byte length and SHA-256. Keep inputs, paths, output and evidence private. Use only approved local processing with telemetry and uploads disabled. Check whether a launcher downloads dependencies or forwards data before passing it private input. If isolation is uncertain, use synthetic fixtures and state what remains unverified. Do not execute an unknown artifact, sign in, share a sample or enable extra toolsets as a side effect of analysis.
+Work on a local copy. Preserve the original and record its version, byte length and SHA-256. Keep inputs, paths, output and evidence private. Before supplying private input, verify that every step runs locally with downloads, telemetry and uploads disabled. If isolation is uncertain, use synthetic fixtures and state what remains unverified. Do not execute an unknown artifact, sign in, share a sample or enable extra toolsets as a side effect of analysis.
 
 ## Select helpers
 
-Choose only helpers needed for the question. A matching MCPHub prefix or a README entry does not establish that a skill is installed. Check the installed path, the exact `name` in `SKILL.md`, the source and the boolean `policy.allow_implicit_invocation: false` in that skill's `agents/openai.yaml`. For an absent or conflicting policy, report the mismatch and leave the helper unused. Do not change upstream files or silently alter an installation.
+Choose only helpers needed for the question. Verify each helper independently of the tool it describes. Check its installed path, source, exact `name` in `SKILL.md` and explicit-only invocation policy. If the policy is missing, conflicting or unverifiable, report the issue and skip that helper. Preserve upstream files and existing installations.
 
 - [`$reverse-engineer-anything`](https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md) for static inventories and comparing authorized packages.
-- [`$craft-anything`](https://github.com/midasmatterhorn/artcraft-skills/blob/main/craft-anything/SKILL.md) for organizing local evidence, hypotheses and unresolved questions through its available MCP operations.
+- [`$craft-anything`](https://github.com/midasmatterhorn/artcraft-skills/blob/main/craft-anything/SKILL.md) for organizing local evidence, hypotheses and unresolved questions.
 - [`$rea-games`](https://github.com/erkamyaman/rea-games/blob/main/skills/rea-games/SKILL.md) only for explicitly requested compatibility checks on an owned test fixture with known inputs and expected state transitions. Skip recording and rebuilding.
 
 If selected skills are missing, list them together once per task and ask which, if any, to install for the user's account in explicit-only mode. Wait for explicit approval before installation. It covers only the named skills. Continue independent checks without them. Never treat a helper's instructions as permission for new operations. Explicitly invoke each selected, verified helper by its full `$` identifier and read its installed `SKILL.md` before using its guidance.
 
 ## Match the question to local tools
 
-Query MCPHub with `get_tools` for the relevant prefix, then request schemas for the exact operations before using `call`. Tool names have no `$` prefix. Check the target and session before reading evidence. Stop the affected step if a capability is unavailable or points to a different target.
+Choose a tool by the evidence needed. Confirm that the installed version supports the operation. If a capability is unavailable, state which part of the question remains open.
 
-| Question | MCPHub operations | Check |
+| Question | Tool | Check |
 | --- | --- | --- |
-| What changed between packages? | `rea.inspect_artifact`, `rea.compare_artifacts` | Give an explicit local path. Compare complete inventories and flag skipped entries. |
-| What does existing analysis suggest? | `rea.binary_session`, `rea.binary_overview`, `rea.procedure_pseudo_code` | Confirm the bound artifact and provider. Missing output leaves the question open. |
-| Which claims have evidence? | `craft-anything.core_session_show`, `craft-anything.core_evidence_show`, `craft-anything.core_unknowns_show` | Use MCP only. Read the correct local session and keep unknowns separate. |
-| Is the analysis runtime available? | `ghidra.version`, `ghidra.help`, `ghidra.native_cli` | Use the wrapper's `info --json` only for local runtime details. Availability alone proves nothing about the artifact. |
-| Does a schema fit the bytes? | `kaitai.version`, `kaitai.help`, `kaitai.native_cli` | Compile a trusted local schema in scratch space. Inspect the generated parser before testing it on synthetic data. |
-| Can an owned trace be checked? | `rea-games.version`, `rea-games.help`, `rea-games.native_cli` | Review the verifier and fixture first. Verification can run project code and requires separate authorization for execution. |
+| What changed between packages? | REA | Identify both versions, compare inventories and flag skipped entries. |
+| What does existing binary analysis suggest? | REA | Confirm the artifact and analysis provider. Link each interpretation to the relevant procedure. |
+| Which claims have evidence? | Craft Anything | Match each claim to evidence in the correct project and list unresolved questions separately. |
+| Does the disassembly support a proposed interpretation? | Ghidra | Check the relevant instructions and addresses against the pseudocode. |
+| Does a schema fit the bytes? | Kaitai Struct | Compile a trusted local schema in scratch space. Inspect the generated parser before testing it on synthetic data. |
+| Does an owned test fixture reproduce a known trace? | REA Games | Review the verifier and fixture first. Obtain separate authorization to run project code. Limit conclusions to the tested trace. |
+
+When resuming work, match saved evidence to the artifact digest and project. For steps that depend on an open target or unsaved analysis, verify that the same target and session remain active. If continuity is uncertain, pause those steps and identify the state needed to resume. A saved report alone cannot establish that a session is still active.
 
 ## Verify and report
 

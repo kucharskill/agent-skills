@@ -149,34 +149,23 @@ In the fan exercise, the controls and blades reflect the same device state. Eval
 
 > Use $reverse-engineering on my synthetic record. Test the count and byte order, reject incomplete inputs and explain which results are still hypotheses.
 
-### Skills and availability
+### Optional helpers
 
-This snapshot describes the checked environment. The parent allows task-based selection. Check availability again on the machine that will run it. Links point to the source revisions used to verify the identifiers.
+The parent selects only the helpers needed for the question and invokes each by its full `$` identifier. You can ask for an investigation without naming a helper.
 
-| Helper and source | Use | Availability and limits |
-| --- | --- | --- |
-| [`$reverse-engineer-anything`](https://github.com/morluto/rea/blob/f02dd242b30001d09dda5313781d3b3f83776ccc/.agents/skills/reverse-engineer-anything/SKILL.md) | Inventory and compare authorized artifacts. | Absent. The `rea` integration is available separately. Incomplete inventories limit comparisons. |
-| [`$craft-anything`](https://github.com/midasmatterhorn/artcraft-skills/blob/4849d8c78cf70dee6097b17c2345358e67c097a0/craft-anything/SKILL.md) | Review evidence and unanswered questions in an existing local session. | Installed from ArtCraft. Its invocation policy is unset, so the parent skips it pending an approved explicit-only deployment. Use only supported MCP operations. |
-| [`$rea-games`](https://github.com/erkamyaman/rea-games/blob/3c7b1d5973409b9f8d6c06d34962ce76383e4646/skills/rea-games/SKILL.md) | Compare known input and state traces for an owned test fixture. | Absent. The CLI is available separately. A passing case covers only that trace. The verifier may execute code. |
+| Helper and source | When to use it |
+| --- | --- |
+| [`$reverse-engineer-anything`](https://github.com/morluto/rea/blob/f02dd242b30001d09dda5313781d3b3f83776ccc/.agents/skills/reverse-engineer-anything/SKILL.md) | Compare inventories of authorized packages and identify gaps in coverage. |
+| [`$craft-anything`](https://github.com/midasmatterhorn/artcraft-skills/blob/4849d8c78cf70dee6097b17c2345358e67c097a0/craft-anything/SKILL.md) | Review the evidence behind a claim and track unanswered questions. |
+| [`$rea-games`](https://github.com/erkamyaman/rea-games/blob/3c7b1d5973409b9f8d6c06d34962ce76383e4646/skills/rea-games/SKILL.md) | Check an owned test fixture against a known trace on request. Running project code requires separate approval. |
 
-Select only relevant helpers. Ask once about all missing selections before any installation. Installing a skill gives no permission to run a target, install a runtime or send data elsewhere.
+After installation or updates, verify each helper's source, name, location and explicit-only policy. The parent skips helpers whose policy it cannot verify. It asks for approval before installing missing helpers. Installing a helper grants no permission to run a target, install a runtime or share data.
 
-### Explicit invocation on updates
+### Choosing tools and resuming work
 
-Check parent and helper policies separately: parent allow_implicit_invocation is true, while each approved optional helper has the boolean false shown below. In each deployed `agents/openai.yaml`, the policy must be a YAML boolean.
+Use the [tool selection guide](reverse-engineering/SKILL.md#match-the-question-to-local-tools) to match the question to the evidence you need. Check the installed tool's capabilities separately from the helper skill. Keep inputs and reports local and verify offline operation with telemetry disabled before supplying private material.
 
-```yaml
-policy:
-  allow_implicit_invocation: false
-```
-
-Keep the upstream checkout intact. For an approved deployment, record the upstream revision, file hashes and separate policy checksum. Compare the deployment with the last known state first. Stage a fresh copy, preserve upstream UI metadata and merge only the approved policy into the deployed copy. If local edits or an upstream policy conflict appear, preserve the current files and report the conflict. After each update, verify the bare skill name, the boolean and the resolved path. The parent cannot enforce another skill's host settings by itself.
-
-### MCPHub availability
-
-The [operation table](reverse-engineering/SKILL.md#match-the-question-to-local-tools) maps tasks to exact names. MCPHub listed `rea` and `craft-anything` as MCP integrations and `ghidra`, `kaitai` and `rea-games` as CLI integrations. These names do not take a dollar sign. Catalog checks covered REA and Craft Anything. Version checks returned Ghidra 12.2, Kaitai Struct compiler 0.11 and REA Games 1.2.1. Only Kaitai processed the synthetic test. No game was opened.
-
-A launcher may contact a package registry even with a cached runtime. Check offline operation for both the launcher and the runtime before supplying private material. Keep reports and inputs local with telemetry disabled.
+For example, a second analyst can review a saved finding by matching its project, artifact digest and evidence ID. A follow-up check that depends on unsaved state requires the original session and target to remain open.
 
 ### Synthetic format check
 
