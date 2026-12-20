@@ -42,6 +42,8 @@ Choose a tool by the evidence needed. Confirm that the installed version support
 | Does a schema fit the bytes? | Kaitai Struct | Compile a trusted local schema in scratch space. Inspect the generated parser before testing it on synthetic data. |
 | Does an owned test fixture reproduce a known trace? | REA Games | Review the verifier and fixture first. Obtain separate authorization to run project code. Limit conclusions to the tested trace. |
 
+Ghidra `analyzeHeadless` can exit with code 0 even when a Java `-preScript` fails to compile. Check the exit code and inspect the current run's stdout, stderr and any available script and application logs for `SCRIPT ERROR` or compilation failures. Report success only if the run completed without errors and produced the expected result, such as a fresh file with verified contents or a completion marker unique to this run.
+
 When resuming work, match saved evidence to the artifact digest and project. For steps that depend on an open target or unsaved analysis, verify that the same target and session remain active. If continuity is uncertain, pause those steps and identify the state needed to resume. A saved report alone cannot establish that a session is still active.
 
 ## Test a native compatibility claim
