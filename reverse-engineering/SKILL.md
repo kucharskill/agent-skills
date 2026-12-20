@@ -33,12 +33,30 @@ Choose a tool by the evidence needed. Confirm that the installed version support
 | --- | --- | --- |
 | What changed between packages? | REA | Identify both versions, compare inventories and flag skipped entries. |
 | What does existing binary analysis suggest? | REA | Confirm the artifact and analysis provider. Link each interpretation to the relevant procedure. |
+| Which architecture and interfaces does a Windows artifact declare? | DUMPBIN | Read the machine field in PE/COFF headers. For a linked image, check the PE format and inspect imports and exports by name or ordinal. These tables alone cannot establish which calls ran. |
+| How does a 32-bit Windows caller pass arguments? | MSVC targeting x86 | Compile a small caller and callee with the intended calling convention. For `__cdecl`, check stack arguments and caller cleanup. |
+| Does the same interface work on 64-bit Windows? | MSVC targeting x64 | Rebuild for x64. Check argument registers by position and type, stack alignment, caller-reserved shadow space and return values. |
+| Can isolated instructions explain an observed result? | Unicorn | Emulate only a controlled synthetic sample. Set the CPU mode, registers, stack and memory explicitly. Bound execution and verify the expected stop point and state changes against a native control. |
 | Which claims have evidence? | Craft Anything | Match each claim to evidence in the correct project and list unresolved questions separately. |
 | Does the disassembly support a proposed interpretation? | Ghidra | Check the relevant instructions and addresses against the pseudocode. |
 | Does a schema fit the bytes? | Kaitai Struct | Compile a trusted local schema in scratch space. Inspect the generated parser before testing it on synthetic data. |
 | Does an owned test fixture reproduce a known trace? | REA Games | Review the verifier and fixture first. Obtain separate authorization to run project code. Limit conclusions to the tested trace. |
 
 When resuming work, match saved evidence to the artifact digest and project. For steps that depend on an open target or unsaved analysis, verify that the same target and session remain active. If continuity is uncertain, pause those steps and identify the state needed to resume. A saved report alone cannot establish that a session is still active.
+
+## Test a native compatibility claim
+
+Build a minimal control from your own source. Record the target and build options. Confirm the emitted architecture from the headers. Check the application binary interface (ABI) on both sides of the call, including type widths, structure sizes and field offsets. Identical export names can hide different calling conventions or layouts.
+
+Treat an unexpected emulator fault or early stop as an incomplete test. State which inputs and machine state you modeled. CPU emulation alone cannot establish loader, operating system or device behavior.
+
+Define the comparison before testing. Report the cases covered, including boundaries, and state what remains untested.
+
+- **Functional agreement.** Compare outputs and observable side effects for the same inputs and initial state.
+- **Numerical agreement.** Specify precision, rounding and an exact or tolerance-based comparison. Report the largest observed error and the input that produced it.
+- **Binary compatibility.** Check whether an unchanged caller can use the interface under the same ABI. If the claim is byte identity, compare the exact byte ranges or whole artifacts and state which you checked.
+
+For example, x86 and x64 builds of `3 * units + base` using unsigned 32-bit arithmetic agreed on seven input pairs, including wraparound. The function bodies occupied 14 and 6 bytes respectively. A separate ABI check used one unchanged caller per architecture with two differently optimized builds of the library. All four combinations passed for those inputs.
 
 ## Check result completeness
 
