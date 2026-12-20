@@ -1,13 +1,13 @@
 ---
 name: artcraft-mcp-only
-description: Choose an approved interface for ArtCraft application work. Use MCP by default and check local policy before using a headless CLI.
+description: Choose an available ArtCraft MCP or CLI version that supports the requested operation and working mode.
 ---
 
 # ArtCraft execution policy
 
-Use the application's installed MCP tools by default. Keep live-window work and operations that depend on state across calls in MCP.
+Check which MCP or CLI interfaces are available and allowed locally. Choose one whose installed version supports the operation in the required mode. For headless work, verify that it can run without opening a window. For live editing, verify that it connects to the intended window and document. If later steps depend on session state, verify that they can continue in the same session.
 
-Use a headless CLI only when the user's global instructions explicitly permit it. Follow the approved launcher and command list. For example, if the policy permits CLI Hub, run `chub` without arguments and use only a listed official ArtCraft command through `chub NAME [ARGS...]`. Keep the same file access limits, document metadata requirements and user approvals. If an operation cannot respect those constraints, use MCP or report the limitation.
+Respect file access limits, document metadata requirements and user approvals whichever interface you choose.
 
 Translate examples from application skills into approved operations. If no approved interface supports a task, report the limitation and stop that operation. Do not bypass it through a direct executable, HTTP, control channels, scripts or GUI automation. Preserve upstream application skills unchanged.
 
