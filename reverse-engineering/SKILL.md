@@ -40,6 +40,14 @@ Choose a tool by the evidence needed. Confirm that the installed version support
 
 When resuming work, match saved evidence to the artifact digest and project. For steps that depend on an open target or unsaved analysis, verify that the same target and session remain active. If continuity is uncertain, pause those steps and identify the state needed to resume. A saved report alone cannot establish that a session is still active.
 
+## Check result completeness
+
+Before filtering, inspect a small, complete result from the same operation in the same format. Locate the rows and verify the field names. A view of saved results may use a different structure.
+
+If a response contains only a summary, check whether a delivery limit applies. Missing rows alone do not establish that the source is empty. Request the full result locally or follow the summary's reference to the original record.
+
+For paged results, use the returned cursor or offset to retrieve each remaining page. Compare the collected count with the reported total for the same selection. Distinguish gaps in retrieval from limits on what the analysis examined.
+
 ## Verify and report
 
 1. **Observation.** Record the artifact digest, tool version, reproducible input, offset or evidence ID and the directly measured bytes or behavior. State coverage limits.
