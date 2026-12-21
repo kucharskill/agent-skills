@@ -29,6 +29,8 @@ If selected skills are missing, list them together once per task and ask which, 
 
 Choose a tool by the evidence needed. Confirm that the installed version supports the operation. If a capability is unavailable, state which part of the question remains open.
 
+For MSVC C++ recompilation, read [how to compare builds](references/recompilation.md). Use `objdiff` for object files, `reccmp-project` to identify build inputs, `reccmp` for mapped functions and `reccmp-vtable` for virtual slots. Verify architecture support and coverage before interpreting any score.
+
 | Question | Tool | Check |
 | --- | --- | --- |
 | What changed between packages? | REA | Identify both versions, compare inventories and flag skipped entries. |
