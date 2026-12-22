@@ -31,6 +31,17 @@ For plain Three.js, choose from CloudAI-X/threejs-skills, skills/<identifier>:
 
 Use $xstate-v5 from statelyai/skills, skills/xstate-v5, for guarded transitions or complex sequences when XState v5 fits the project. Keep simple state in the existing model; the skill does not require adding XState. Shared specialists remain shared installations, not copies owned by each parent.
 
+## Unity projects
+
+When Unity is the project's existing or requested engine, explicitly select only the installed specialists needed:
+
+- $unity-cli for project operations, builds, tests and CLI discovery.
+- $unity-pipeline for an authorized running Editor or development Player, scenes, C# evaluation and Play Mode.
+- $unity-package-management for UPM package discovery and authorized changes.
+- $fix-3d-physics-collisions for PhysX collisions, triggers and raycasts; check its required Editor version before use.
+
+Prefer the official Unity CLI where it supports the needed operation. Follow the applicable global CLI/MCP selection rules for other routes. Verify the target project and Editor before operations that depend on a live session. Installing these skills does not authorize installing com.unity.pipeline, an Editor, UPM packages or MCP integrations, or changing another project. If a specialist requests a missing prerequisite, report the affected step and continue independent work within existing authorization. Keep upstream skill files unchanged and check their explicit-only policy as above.
+
 ## Build and verify
 
 1. Separate the state model from rendering and animation timing. Drive all views from the same authoritative state.
