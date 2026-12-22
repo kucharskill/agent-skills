@@ -11,7 +11,7 @@ Check the four core helpers once per task. For interactive 3D lessons or exercis
 
 If any core or selected specialist skills are missing, list **all of those missing skills together** and ask once per task which to install globally for the current user across projects. Install only explicitly approved skills. Continue with available resources while awaiting a reply or after a refusal. Skip the question when none are missing.
 
-Once the user or the installation check confirms availability, explicitly invoke each relevant helper by its `$`-prefixed identifier and read its installed `SKILL.md`. For helpers with `policy.allow_implicit_invocation: false`, check the installed path directly. Use only guidance that fits the requested output and the constraints below. Installation approval alone does not authorize production or additional dependencies.
+Once the user or the installation check confirms availability, explicitly invoke each relevant helper by its `$`-prefixed identifier and read its installed `SKILL.md`. Check the installed path, exact SKILL.md name, source and boolean `policy.allow_implicit_invocation: false` for every selected helper. If the policy is missing, conflicting or unverifiable, report the maintenance issue, leave that helper unused and continue unaffected work. Use only guidance that fits the requested output and the constraints below. Installation approval alone does not authorize production or additional dependencies.
 
 ### Core helpers
 
