@@ -1,6 +1,6 @@
 ---
 name: reverse-engineering
-description: Use when asked to investigate existing local software or games, compare shipped artifacts, document observed behavior or infer and validate a data format. Skip building new games, routine source review and general questions.
+description: Investigate existing software, games and data formats through reproducible evidence, artifact comparison and compatibility checks. Use for questions about what an existing product does or how its data is structured. Route game development, 3D modeling, scenes and gameplay implementation to games-and-3d.
 ---
 
 # Reverse Engineering
@@ -8,6 +8,8 @@ description: Use when asked to investigate existing local software or games, com
 ## Boundary with building and explaining
 
 Investigating an existing game belongs here, including its observed behavior, traces, packages and formats. Building a new game or interactive 3D scene belongs to $games-and-3d. Producing an explanation, teaching animation or walkthrough belongs to $animated-explainers. Pass verified findings between these tasks as evidence with coverage limits. A request to investigate does not authorize reconstruction or production.
+
+The RE deliverable is an evidence report, validated format or bounded compatibility result. For a mixed request, hand off verified findings, artifact versions, uncertainty and acceptance cases to $games-and-3d before implementation. Development and debugging of the user's own game, engine, scenes or gameplay remain with that skill unless a specific investigation of existing artifacts is required.
 
 ## Scope and privacy
 
@@ -28,6 +30,8 @@ If selected skills are missing, list them together once per task and ask which, 
 ## Match the question to local tools
 
 Choose a tool by the evidence needed. Confirm that the installed version supports the operation. If a capability is unavailable, state which part of the question remains open.
+
+REA, Craft Anything, REA Games fixture verification and binary or format analysis tools belong to this investigative workflow. Unity, Three.js, scene editors and asset-production tools belong to $games-and-3d when used to implement the requested product. Tool names alone do not route a task: inspect an existing Unity artifact here, but develop or debug a Unity project with $games-and-3d. Do not select game-building helpers as RE defaults.
 
 For MSVC C++ recompilation, read [how to compare builds](references/recompilation.md). Use `objdiff` for object files, `reccmp-project` to identify build inputs, `reccmp` for mapped functions and `reccmp-vtable` for virtual slots. Verify architecture support and coverage before interpreting any score.
 

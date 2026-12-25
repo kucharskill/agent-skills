@@ -185,8 +185,10 @@ Licensed under the [MIT License](LICENSE).
 
 | Parent | Primary result | Shared helpers |
 | --- | --- | --- |
-| games-and-3d | Game, procedural model, interactive scene or simulation | Selected Three.js specialists and XState v5 |
+| games-and-3d | Build or debug a game, 3D model, interactive scene or simulation | Selected Unity, Three.js and XState v5 specialists |
 | animated-explainers | Explanatory animation, film or teaching walkthrough | HyperFrames and explainer helpers; 3D specialists as needed |
 | reverse-engineering | Evidence about existing software, games or formats | REA, Craft Anything and REA Games |
 
 All three parents allow implicit invocation based on the requested task. Their optional helpers remain explicit-only and are selected through their $ identifiers. Select the parent by the requested result, not the rendering technology or the fact that the subject is a game. Shared helpers have one maintained installation. Install each desired parent separately; shared helper skills remain optional.
+
+For mixed investigation and development requests, keep two deliverables: Reverse Engineering supplies verified findings, artifact versions, limitations and acceptance cases; Games and 3D implements and tests the requested product. Routine development and debugging of your own game remain with Games and 3D. RE tools are selected for an investigative question, not as default game-building tools.

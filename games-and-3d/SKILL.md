@@ -1,6 +1,6 @@
 ---
 name: games-and-3d
-description: Use when building or revising a game, procedural 3D model, interactive scene or simulation, including educational games. Owns geometry, interaction, state and performance. Use animated-explainers for explanation-led films and lessons, and reverse-engineering to investigate existing software or game behavior.
+description: Build, revise and debug games, 3D models, interactive scenes and simulations, including educational games. Covers gameplay, geometry, input, state and performance in the project's engine. Route investigation of existing software artifacts or undocumented formats to reverse-engineering, and explanation-led films to animated-explainers.
 ---
 
 # Games and 3D
@@ -11,9 +11,13 @@ Build the requested playable or interactive artifact using the project's existin
 
 Use $animated-explainers for a narrative, storyboard, explainer film or teaching layer. Use $reverse-engineering for evidence about an existing application, game or file format. A request to build does not authorize inspecting another product, and inspection does not authorize rebuilding it. Mixed tasks can use more than one parent with a clear deliverable for each.
 
+The deliverable here is working game code, a model, scene or simulation and its checks. Development and debugging of the user's own project remain here. When implementation depends on an investigation, consume the RE report with its artifact versions, uncertainty and acceptance cases; do not treat an unverified hypothesis as a production requirement. Keep investigation and implementation as separate work items.
+
 ## Select installed specialists
 
 Select only helpers required for the current work. Check each selected helper's installed path, SKILL.md name, source and agents/openai.yaml boolean policy.allow_implicit_invocation: false. Explicitly invoke its full $ identifier and read its instructions. Missing or conflicting policy is a maintenance issue; leave that helper unused and continue unaffected work. List all selected missing skills together once and request installation only when not already authorized. Do not install other skills or project dependencies as a side effect.
+
+Use the project's engine, renderer, model and asset tools for implementation. REA, Craft Anything, REA Games and binary-analysis helpers are not game-development defaults; route a concrete investigation to $reverse-engineering. Select tools by the requested result rather than the presence of the word "game" or "3D" in a tool name.
 
 For plain Three.js, choose from CloudAI-X/threejs-skills, skills/<identifier>:
 

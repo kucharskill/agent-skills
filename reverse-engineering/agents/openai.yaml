@@ -1,6 +1,6 @@
 interface:
   display_name: "Reverse Engineering"
-  short_description: "Verify authorized software and file format observations"
+  short_description: "Investigate existing software, games and data formats"
 
 policy:
   allow_implicit_invocation: true
