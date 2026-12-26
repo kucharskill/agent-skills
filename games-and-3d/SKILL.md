@@ -46,6 +46,21 @@ When Unity is the project's existing or requested engine, explicitly select only
 
 Prefer the official Unity CLI where it supports the needed operation. Follow the applicable global CLI/MCP selection rules for other routes. Verify the target project and Editor before operations that depend on a live session. Installing these skills does not authorize installing com.unity.pipeline, an Editor, UPM packages or MCP integrations, or changing another project. If a specialist requests a missing prerequisite, report the affected step and continue independent work within existing authorization. Keep upstream skill files unchanged and check their explicit-only policy as above.
 
+## Blender assets
+
+For Blender asset work, start with $blender-core from EL4CTEO/blender-skills to check the environment and choose the next stage. Explicitly invoke only the installed specialists needed:
+
+- $blender-geometry-nodes for procedural graphs, socket checks and evaluated geometry.
+- $blender-game-optimization for geometry budgets, optimization measurements and static LODs.
+- $blender-export-pipelines for export and independent reimport checks.
+- $blender-asset-qa for geometry, UV, material and delivery checks.
+
+Use the existing Blender through `chub blender --background`, calling a specialist's Python script or importing its `run()` inside Blender's bpy environment. The optional host runner expects one executable path, not the command string `chub blender`; do not let auto-discovery choose a different installation. Separate processes do not share unsaved state: save and pass the working .blend between stages. Run export reimport checks in a separate disposable process because they replace its scene.
+
+Check the tool's JSON as well as the process exit code: `ok` means execution completed; `pass` is the check result. Budget presets and memory or draw-call estimates are guidance, not project limits or engine profiling. Static LOD checks do not validate rigs or morph targets. The audited sample covered procedural geometry, static LOD, asset QA and a static GLB round trip; it did not establish animation, rig, FBX/USD or GPU-render compatibility. Review-shot PNGs require a working rendering backend even without a window. Verify only the capabilities needed for the requested deliverable and state remaining gaps.
+
+Keep the five helpers on the coordinated source version, use their explicit-only checks above and preserve upstream files. This route does not require installing a Blender MCP, wrapper, another Blender or any of the other package skills.
+
 ## Build and verify
 
 1. Separate the state model from rendering and animation timing. Drive all views from the same authoritative state.
