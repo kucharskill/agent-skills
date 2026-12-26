@@ -3,7 +3,7 @@ name: read-chatgpt-chats
 description: Read, summarize, or check a specific conversation in the user's own ChatGPT account from its original chatgpt.com/c/ link or confirmed conversation ID using the Codex app.
 ---
 
-# Read a ChatGPT conversation
+# Read ChatGPT from Codex
 
 ## Identify the original
 

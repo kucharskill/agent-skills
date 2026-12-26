@@ -16,7 +16,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Animated Explainers](animated-explainers/SKILL.md) | Create explanatory animations, short videos and teaching walkthroughs | Experimental |
 | [Reverse Engineering](reverse-engineering/SKILL.md) | Verify authorized software behavior and local file formats using reproducible evidence | Task-based selection |
 | [Games and 3D](games-and-3d/SKILL.md) | Build games, procedural models, interactive scenes and simulations | Task-based selection |
-| [Read Your ChatGPT Chats](read-chatgpt-chats/SKILL.md) | Read a specific conversation in your own ChatGPT account using its original link or ID | Task-based selection |
+| [Read ChatGPT from Codex](read-chatgpt-chats/SKILL.md) | Read a specific conversation in your own ChatGPT account using its original link or ID | Task-based selection |
 
 ## Installation
 
@@ -24,7 +24,7 @@ Copy the entire selected skill directory into your agent's supported skills loca
 
 The repository and skill instructions are maintained in English. Generated notes follow the consuming project's language unless the user explicitly requests another language. Project-specific domain rules belong in that project.
 
-## Read Your ChatGPT Chats
+## Read ChatGPT from Codex
 
 In Codex with the native `read_thread` tool, provide the original link from your signed-in ChatGPT account. Replace the fictional ID below with your own.
 

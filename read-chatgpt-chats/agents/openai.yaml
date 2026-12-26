@@ -1,5 +1,5 @@
 interface:
-  display_name: "Read Your ChatGPT Chats"
+  display_name: "Read ChatGPT from Codex"
   short_description: "Read a specific chat from your own ChatGPT account"
   default_prompt: "Use $read-chatgpt-chats to summarize the final decision in my linked ChatGPT conversation."
 
