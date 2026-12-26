@@ -15,14 +15,22 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
 | [Animated Explainers](animated-explainers/SKILL.md) | Create explanatory animations, short videos and teaching walkthroughs | Experimental |
 | [Reverse Engineering](reverse-engineering/SKILL.md) | Verify authorized software behavior and local file formats using reproducible evidence | Task-based selection |
-
 | [Games and 3D](games-and-3d/SKILL.md) | Build games, procedural models, interactive scenes and simulations | Task-based selection |
+| [Read Your ChatGPT Chats](read-chatgpt-chats/SKILL.md) | Read a specific conversation in your own ChatGPT account using its original link or ID | Task-based selection |
 
 ## Installation
 
 Copy the entire selected skill directory into your agent's supported skills location. For Codex, use the configured skills directory, commonly `~/.codex/skills/`. Keep references and scripts alongside SKILL.md. Other agents can use the instructions if they support this layout; delegation and discovery depend on the host.
 
 The repository and skill instructions are maintained in English. Generated notes follow the consuming project's language unless the user explicitly requests another language. Project-specific domain rules belong in that project.
+
+## Read Your ChatGPT Chats
+
+In Codex with the native `read_thread` tool, provide the original link from your signed-in ChatGPT account. Replace the fictional ID below with your own.
+
+> Use $read-chatgpt-chats to check which date I agreed to in https://chatgpt.com/c/example-chat and what the assistant suggested afterward.
+
+A public `/share/` link cannot identify the private original. If the conversation is unavailable, paste the relevant messages.
 
 ## Project Structure Standards
 
