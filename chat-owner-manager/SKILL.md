@@ -19,12 +19,16 @@ A project has one project manager. Requests for the whole project's coordinator,
 
 Organize the registry into project sections containing:
 
-- Project name, canonical root, any aliases or additional roots, and app project ID when available.
-- One project manager assignment, or an explicit unresolved gap.
+- Project name, canonical root, any aliases or additional roots, and app project ID when available. Keep a short project label and its approval status for consistent naming.
+- One project manager assignment, or an explicit unresolved gap; record the exact approved title and the user decision approving it. Mark proposed names as awaiting approval.
 - Domain owners: scope, chat ID/link, host, actual title, expected title and status.
 - The source of each assignment or user decision, plus any unresolved access or assignment issue.
 
-Use chat titles `[O] <scope>`, such as `[O] Project manager` or `[O] Rendering`. Use the user's language for the scope. Do not repeat the project name in a chat already located in that project. An explicit naming exception takes precedence. A title alone does not establish identity or authority.
+Use `[M] <short project-identifying name>` for project managers and `[O] <area>` for domain owners. A manager title must identify the project or its subject even outside the project sidebar, for example `[M] Law` or `[M] Skill Care and Updates`. It need not reproduce a long project name verbatim. Domain titles can stay focused on the area, for example `[O] Criminal Law` or `[O] Rendering`, without repeating the project name.
+
+Before appointing a manager or changing a manager title, obtain the user's approval of both the assignment and the exact title. Approval of an existing assignment does not authorize an unapproved title change. Reuse an exact title already approved for this action instead of asking again. Keep existing assignments and actual titles until a change is approved and verified; do not bulk-rename managers merely to adopt this standard.
+
+When proposing names, first consult the approved project label and nearby approved names in the same project. Match their language, spelling, length and abbreviation style; shorten words such as “Application” or “Law” only when the intended project or area remains clear. Do not treat an unapproved proposal or an old inconsistent title as a precedent. Record accepted labels, titles and their approval source in the registry, and reuse them in later naming decisions. An explicit naming exception takes precedence. A title alone does not establish identity or authority.
 
 ## Contact the recorded owner
 
@@ -33,7 +37,7 @@ Use chat titles `[O] <scope>`, such as `[O] Project manager` or `[O] Rendering`.
 3. If the chat is available, perform only the authorized communication. Include the intended scope and deliverable. When a reply is needed in the sending chat, explicitly ask the recipient to send it there. Reading this skill is not permission to send a message or expand a task.
 4. If the chat is missing, inaccessible, or cannot be checked because the service/tool is unavailable, **inform the user and ask what to do**. State the actual observation; do not call a transient access error a deletion. Offer the relevant choices together: search for and propose a candidate, let the user name one, or create a new chat in the selected project. For a transient failure, waiting or retrying later can also be offered. Do not silently substitute, create a chat, or send elsewhere. Keep the affected step pending while continuing unrelated authorized work. If the running task forbids interactive questions, record the issue, skip that step and report it for a later user decision.
 
-Search and creation are distinct decisions. Permission to search allows presenting candidates, not appointing one. If the user authorizes creating an owner chat, first verify its target project and check for an existing suitable assignment. Set its scoped title and provide its role, boundaries, relevant context and expected handoffs. Do not choose a different model or service unless requested.
+Search and creation are distinct decisions. Permission to search allows presenting candidates, not appointing one. If the user authorizes creating an owner chat, first verify its target project and check for an existing suitable assignment. For a manager, confirm that both the assignment and exact title have been approved before creation. Set the role-appropriate title and provide its role, boundaries, relevant context and expected handoffs. Do not choose a different model or service unless requested.
 
 ## Update on the event
 

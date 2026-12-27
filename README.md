@@ -27,7 +27,9 @@ The repository and skill instructions are maintained in English. Generated notes
 
 ## Chat Owner / Project Manager
 
-Use this skill before contacting, appointing, replacing, creating or renaming an owner chat. Each project has one manager and scoped domain owners. Titles use `[O] <scope>` without repeating the project name.
+Use this skill before contacting, appointing, replacing, creating or renaming an owner chat. Each project has one manager and scoped domain owners. Manager titles use `[M] <short project-identifying name>`, such as `[M] Law`; domain titles use `[O] <area>`, such as `[O] Criminal Law`. A manager name identifies the project or its subject without copying a long project name verbatim.
+
+Appointing a manager or changing their title requires the user's approval of the assignment and exact title. Names follow the approved labels, language and abbreviations already used in that project. The private registry records accepted names and their approval source for reuse; proposals remain pending until approved.
 
 > Ask the rendering owner for Project Example to review the scene, and request a reply in this chat.
 
