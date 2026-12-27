@@ -44,6 +44,10 @@ When proposing names, first consult the approved project label and nearby approv
 
 ## Contact the recorded owner
 
+When the user explicitly requests contact with a particular owner or manager and specifies the scope of collaboration, carry out that contact within the stated scope without asking again for approval of the same contact or scope. Resolve any missing reply arrangement under the next section without reopening that authorization.
+
+If the contact or the proposed scope of collaboration does not follow explicitly from the user's request, you may propose it, but ask the user and obtain explicit confirmation before sending a message. Present the intended recipient and scope together. A proposal, a chat link, registry membership or silence is not approval; do not extend an approved contact to additional recipients or a broader scope without confirmation.
+
 1. Match the requested project and scope to the registry. Read the recorded identity, then the applicable project instructions before inspecting the selected chat or contacting it. Project rules come from those instructions, not from copied registry notes.
 2. Verify the selected chat through the available app metadata operation, using the recorded host where applicable. Do not infer availability from an old link, title or cached summary. Check the live tool schema.
 3. If the chat is available, agree on the reply arrangement below, then perform only the authorized communication. Include the intended scope and deliverable. Reading this skill is not permission to send a message or expand a task.
