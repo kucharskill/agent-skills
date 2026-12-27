@@ -59,7 +59,7 @@ After the authorized action, verify the resulting chat ID, host, project and tit
 
 Preserve unrelated concurrent registry edits. Keep the registry's established local Git history, but do not append an archive of superseded assignments to the live list. If the registry cannot be saved, report that the change is not yet durably registered.
 
-- Once the user finalizes a new appointment and you verify and record it, notify the appointed chat via `send_message_to_thread`. State the project and the scope of each new role in one message. Check the send result. Skip proposals and title-only changes.
+- Once the user finalizes a new appointment and you verify and record it, compare the appointed chat ID with the current chat ID before sending a notification. If they match, skip only the notification; still verify the assignment and update the registry. Otherwise, notify the appointed chat via `send_message_to_thread`. State the project and the scope of each new role in one message. Check the send result. Skip proposals and title-only changes.
 
 ## Migrate existing lists
 
