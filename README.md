@@ -35,7 +35,9 @@ Appointing a manager or changing their title requires the user's approval of the
 
 Configure the private registry path in your global agent instructions, or expose the same file as `chat-owner-manager/local/owners.md` in your installation. Keep project names, paths and chat IDs private. The skill's `local/` directory is excluded from Git; do not package it for distribution.
 
-The registry changes when assignments change or an attempted contact reveals an outdated entry. Existing owner lists in agent instruction files move into this registry, while operational rules and access restrictions stay in place. An unavailable chat, including a temporary access error, requires informing the user and asking how to proceed. Reading this skill grants no permission to contact another chat or appoint a replacement.
+The registry contains project identities, ownership scopes, chat assignments and naming decisions. It can distinguish a law study-materials project from a separate law scheduling application. Project rules, access restrictions, communication procedures and tool commands stay in their instruction files; the registry references those files without copying their rules. Read the applicable instructions before inspecting or contacting an owner chat.
+
+The registry changes when assignments change or an attempted contact reveals an outdated entry. Existing owner lists in agent instruction files move into this registry. An unavailable chat, including a temporary access error, requires informing the user and asking how to proceed. Reading this skill grants no permission to contact another chat or appoint a replacement.
 
 ## Read ChatGPT from Codex
 
