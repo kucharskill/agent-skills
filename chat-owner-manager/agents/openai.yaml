@@ -1,0 +1,7 @@
+interface:
+  display_name: "Chat Owner / Project Manager"
+  short_description: "Find owner chats and maintain one private project registry"
+  default_prompt: "Use $chat-owner-manager to find the recorded owner for this project and scope before contacting them."
+
+policy:
+  allow_implicit_invocation: true

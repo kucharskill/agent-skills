@@ -17,12 +17,23 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Reverse Engineering](reverse-engineering/SKILL.md) | Verify authorized software behavior and local file formats using reproducible evidence | Task-based selection |
 | [Games and 3D](games-and-3d/SKILL.md) | Build games, procedural models, interactive scenes and simulations | Task-based selection |
 | [Read ChatGPT from Codex](read-chatgpt-chats/SKILL.md) | Read a specific conversation in your own ChatGPT account using its original link or ID | Task-based selection |
+| [Chat Owner / Project Manager](chat-owner-manager/SKILL.md) | Find the right owner before contacting them and maintain one private registry across projects | Task-based selection |
 
 ## Installation
 
 Copy the entire selected skill directory into your agent's supported skills location. For Codex, use the configured skills directory, commonly `~/.codex/skills/`. Keep references and scripts alongside SKILL.md. Other agents can use the instructions if they support this layout; delegation and discovery depend on the host.
 
 The repository and skill instructions are maintained in English. Generated notes follow the consuming project's language unless the user explicitly requests another language. Project-specific domain rules belong in that project.
+
+## Chat Owner / Project Manager
+
+Use this skill before contacting, appointing, replacing, creating or renaming an owner chat. Each project has one manager and scoped domain owners. Titles use `[O] <scope>` without repeating the project name.
+
+> Ask the rendering owner for Project Example to review the scene, and request a reply in this chat.
+
+Configure the private registry path in your global agent instructions, or expose the same file as `chat-owner-manager/local/owners.md` in your installation. Keep project names, paths and chat IDs private. The skill's `local/` directory is excluded from Git; do not package it for distribution.
+
+The registry changes when assignments change or an attempted contact reveals an outdated entry. Existing owner lists in agent instruction files move into this registry, while operational rules and access restrictions stay in place. An unavailable chat, including a temporary access error, requires informing the user and asking how to proceed. Reading this skill grants no permission to contact another chat or appoint a replacement.
 
 ## Read ChatGPT from Codex
 

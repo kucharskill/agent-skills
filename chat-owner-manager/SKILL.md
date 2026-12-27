@@ -1,0 +1,52 @@
+---
+name: chat-owner-manager
+description: Look up a project's chat owner or project manager before contacting them. Use when asked to message, find, appoint, replace, create or rename an owner chat, when a recorded chat is unavailable, or when migrating owner lists from agent instructions into the single global registry.
+---
+
+# Chat Owner / Project Manager
+
+## Use one private registry
+
+Read the canonical global owner registry before choosing a recipient or changing an assignment. Its location is configured in the user's global agent instructions; a local installation may expose the same file as [local/owners.md](local/owners.md). These are two routes to one file, not separate registries. If neither is configured, ask for a location instead of starting a per-project list.
+
+The registry is global for the account and private to its local environment. Keep real project names, paths, chat IDs and assignments out of the public skill repository. Publish only the reusable instructions and fictional examples. Read the relevant project section; do not inventory every project on each use.
+
+Identify a project by its canonical absolute root, not its display name alone. Normalize separators and case according to the host filesystem. Record additional roots and display aliases explicitly. Similar names and overlapping roots do not authorize merging projects; if the intended project is ambiguous, ask.
+
+## Distinguish the roles
+
+A project has one project manager. Requests for the whole project's coordinator, manager or owner refer to that role. Other owners are domain or area owners, with a stated scope. A domain owner does not become project manager merely because they receive a request. Never silently replace a manager or keep two active managers. If no manager is known, record that gap without inventing an assignment.
+
+Organize the registry into project sections containing:
+
+- Project name, canonical root, any aliases or additional roots, and app project ID when available.
+- One project manager assignment, or an explicit unresolved gap.
+- Domain owners: scope, chat ID/link, host, actual title, expected title and status.
+- The source of each assignment or user decision, plus any unresolved access or assignment issue.
+
+Use chat titles `[O] <scope>`, such as `[O] Project manager` or `[O] Rendering`. Use the user's language for the scope. Do not repeat the project name in a chat already located in that project. An explicit naming exception takes precedence. A title alone does not establish identity or authority.
+
+## Contact the recorded owner
+
+1. Match the requested project and scope to the registry. Read the recorded identity and any current limitations.
+2. Verify the selected chat through the available app metadata operation, using the recorded host where applicable. Do not infer availability from an old link, title or cached summary. Check the live tool schema.
+3. If the chat is available, perform only the authorized communication. Include the intended scope and deliverable. When a reply is needed in the sending chat, explicitly ask the recipient to send it there. Reading this skill is not permission to send a message or expand a task.
+4. If the chat is missing, inaccessible, or cannot be checked because the service/tool is unavailable, **inform the user and ask what to do**. State the actual observation; do not call a transient access error a deletion. Offer the relevant choices together: search for and propose a candidate, let the user name one, or create a new chat in the selected project. For a transient failure, waiting or retrying later can also be offered. Do not silently substitute, create a chat, or send elsewhere. Keep the affected step pending while continuing unrelated authorized work. If the running task forbids interactive questions, record the issue, skip that step and report it for a later user decision.
+
+Search and creation are distinct decisions. Permission to search allows presenting candidates, not appointing one. If the user authorizes creating an owner chat, first verify its target project and check for an existing suitable assignment. Set its scoped title and provide its role, boundaries, relevant context and expected handoffs. Do not choose a different model or service unless requested.
+
+## Update on the event
+
+Update this single registry when the user appoints, creates, replaces or renames an owner, or when an attempted use reveals an outdated assignment. This is event-driven maintenance, not a background schedule. A normal task sent to an owner does not change their assignment.
+
+After the authorized action, verify the resulting chat ID, host, project and title; update the entry before reporting completion. Keep the prior entry until a replacement is approved and verified. For a rename that the app refuses, preserve the actual title, record the expected title and explain the limitation. Do not bypass the app's restriction or create a replacement solely to change the title.
+
+Preserve unrelated concurrent registry edits. Keep the registry's established local Git history, but do not append an archive of superseded assignments to the live list. If the registry cannot be saved, report that the change is not yet durably registered.
+
+## Migrate existing lists
+
+When a relevant global or local `AGENTS.md`, `CLAUDE.md` or equivalent agent file already contains an owner roster, move the current assignments into the canonical registry and remove the replaced roster from that file. Retain a concise reference to this skill and the registry instead. This obligation also applies to a roster found while processing a request, without starting an unrelated filesystem-wide audit.
+
+Preserve operational rules, task boundaries and historical evidence that is not a live roster. Replace embedded routing identities with references to the appropriate registry entry while keeping the routing purpose. Do not edit downloaded third-party instructions or integration source; report a duplicate there instead.
+
+Before removing a source entry, verify that its project root, role, scope, ID, host and material constraints were retained. If old lists disagree, preserve the competing evidence in the unresolved field, inform the user and ask which assignment is current; do not resolve ownership by guessing from recency or title. Do not delete the source until the entry is safely represented. Commit the migration under the applicable repository rules and disclose any source that could not be updated.
