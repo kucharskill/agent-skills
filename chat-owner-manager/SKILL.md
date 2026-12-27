@@ -1,6 +1,6 @@
 ---
 name: chat-owner-manager
-description: Look up a project's chat owner or project manager before contacting them. Use when asked to message, find, appoint, replace, create or rename an owner chat, when a recorded chat is unavailable, or when migrating owner lists from agent instructions into the single global registry.
+description: Look up a project's chat owner or project manager before contacting them and agree where their reply should go. Use when asked to message, find, appoint, replace, create or rename an owner chat, route replies between owner chats, handle an unavailable recorded chat, or migrate owner lists into the single global registry.
 ---
 
 # Chat Owner / Project Manager
@@ -46,10 +46,16 @@ When proposing names, first consult the approved project label and nearby approv
 
 1. Match the requested project and scope to the registry. Read the recorded identity, then the applicable project instructions before inspecting the selected chat or contacting it. Project rules come from those instructions, not from copied registry notes.
 2. Verify the selected chat through the available app metadata operation, using the recorded host where applicable. Do not infer availability from an old link, title or cached summary. Check the live tool schema.
-3. If the chat is available, perform only the authorized communication. Include the intended scope and deliverable. When a reply is needed in the sending chat, explicitly ask the recipient to send it there. Reading this skill is not permission to send a message or expand a task.
+3. If the chat is available, agree on the reply arrangement below, then perform only the authorized communication. Include the intended scope and deliverable. Reading this skill is not permission to send a message or expand a task.
 4. If the chat is missing, inaccessible, or cannot be checked because the service/tool is unavailable, **inform the user and ask what to do**. State the actual observation; do not call a transient access error a deletion. Offer the relevant choices together: search for and propose a candidate, let the user name one, or create a new chat in the selected project. For a transient failure, waiting or retrying later can also be offered. Do not silently substitute, create a chat, or send elsewhere. Keep the affected step pending while continuing unrelated authorized work. If the running task forbids interactive questions, record the issue, skip that step and report it for a later user decision.
 
 Search and creation are distinct decisions. Permission to search allows presenting candidates, not appointing one. If the user authorizes creating an owner chat, first verify its target project and check for an existing suitable assignment. For a manager, confirm that both the assignment and exact title have been approved before creation. Set the role-appropriate title and provide its role, boundaries, relevant context and expected handoffs. Do not choose a different model or service unless requested.
+
+## Agree where the reply goes
+
+Before contacting an owner or manager for clarification, a bug report or a work assignment, ask the user to choose whether the recipient should send the reply back to the sending chat and the sender should wait for it, or answer the user in the recipient's own chat without waiting in the sending chat. If the request or an applicable standing instruction already specifies the reply destination and whether to wait, use that choice without asking again. Confirm only the missing choice, not an already authorized scope. Do not send until the reply arrangement is clear. For a task that forbids interactive questions, use an established arrangement; if none exists, record the missing choice and skip that contact.
+
+Include the chosen reply destination in the message. To request a return, explicitly ask the recipient to send the answer to the sending chat and identify that chat. When receiving a request that explicitly asks for a return, send the answer there via `send_message_to_thread`; otherwise answer the user in your own chat. A successful send confirms delivery, not completion of the recipient's work. When the user chose to wait, keep the requested result pending until the answer arrives or report a concrete blocker; when the user chose the recipient's chat, confirm the handoff without waiting here.
 
 ## Update on the event
 
