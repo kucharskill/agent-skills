@@ -27,7 +27,7 @@ The repository and skill instructions are maintained in English. Generated notes
 
 ## Chat Owner / Project Manager
 
-Use this skill before contacting, appointing, replacing, creating or renaming an owner chat. Each project has one manager and scoped domain owners. Manager titles use `[M] <short project-identifying name>`, such as `[M] Law`; domain titles use `[O] <area>`, such as `[O] Criminal Law`. A manager name identifies the project or its subject without copying a long project name verbatim.
+Use this skill before contacting, appointing, replacing, creating or renaming an owner chat. Each project has one manager and scoped domain owners. Manager titles use `[M] <short project-identifying name>`; domain titles use `[O] <area>`. A manager name identifies the project or its subject without copying a long project name verbatim.
 
 Appointing a manager or changing their title requires the user's approval of the assignment and exact title. Names follow the approved labels, language and abbreviations already used in that project. The private registry records accepted names and their approval source for reuse; proposals remain pending until approved.
 
@@ -35,7 +35,7 @@ Appointing a manager or changing their title requires the user's approval of the
 
 Configure the private registry path in your global agent instructions, or expose the same file as `chat-owner-manager/local/owners.md` in your installation. Keep project names, paths and chat IDs private. The skill's `local/` directory is excluded from Git; do not package it for distribution.
 
-The registry contains project identities, ownership scopes, chat assignments and naming decisions. It can distinguish a law study-materials project from a separate law scheduling application. Project rules, access restrictions, communication procedures and tool commands stay in their instruction files; the registry references those files without copying their rules. Read the applicable instructions before inspecting or contacting an owner chat.
+The registry contains project identities, ownership scopes, chat assignments and naming decisions, including distinctions between similarly named projects. The reusable skill stays independent of any particular account, profile or machine. Project rules, access restrictions, communication procedures and tool commands stay in their instruction files; the registry references those files without copying their rules. Read the applicable instructions before inspecting or contacting an owner chat.
 
 The registry changes when assignments change or an attempted contact reveals an outdated entry. Existing owner lists in agent instruction files move into this registry. An unavailable chat, including a temporary access error, requires informing the user and asking how to proceed. Reading this skill grants no permission to contact another chat or appoint a replacement.
 

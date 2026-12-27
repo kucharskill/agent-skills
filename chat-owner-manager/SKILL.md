@@ -9,7 +9,7 @@ description: Look up a project's chat owner or project manager before contacting
 
 Read the canonical global owner registry before choosing a recipient or changing an assignment. Its location is configured in the user's global agent instructions; a local installation may expose the same file as [local/owners.md](local/owners.md). These are two routes to one file, not separate registries. If neither is configured, ask for a location instead of starting a per-project list.
 
-The registry is global for the account and private to its local environment. Keep real project names, paths, chat IDs and assignments out of the public skill repository. Publish only the reusable instructions and fictional examples. Read the relevant project section; do not inventory every project on each use.
+The registry is global for the account and private to its local environment. Keep real project names, paths, chat IDs and assignments out of the public skill repository. Keep these reusable instructions independent of any particular account, profile, workspace or machine. Do not turn local registry entries into examples or special cases in this skill; use neutral placeholders when an example is necessary. Read the relevant project section; do not inventory every project on each use.
 
 Identify a project by its canonical absolute root, not its display name alone. Normalize separators and case according to the host filesystem. Record additional roots and display aliases explicitly. Similar names and overlapping roots do not authorize merging projects; if the intended project is ambiguous, ask.
 
@@ -26,9 +26,9 @@ Organize the registry into project sections containing:
 
 ## Keep project rules out of the registry
 
-The registry records identities and ownership, not project instructions. Include only facts needed to identify the project or recipient, distinguish overlapping scopes, and verify an assignment or name. A path, repository identifier, package name or a brief distinction such as “law study materials, separate from the law scheduling app” is useful when it prevents choosing the wrong project or owner.
+The registry records identities and ownership, not project instructions. Include only facts needed to identify the project or recipient, distinguish overlapping scopes, and verify an assignment or name. Record paths, repository or package identifiers, and concise distinctions between similarly named projects when needed to choose the correct project or owner.
 
-Do not copy or summarize project permissions, access restrictions, consent or communication procedures, tool commands, setup, dependencies, testing or release workflows into the registry. Do not add migration commentary, operational checklists or historical references that do not establish an active identity or assignment. A minimal entry such as “Dependency-update owner: unassigned” is enough for a missing assignment; do not attach the project's update procedure to it.
+Do not copy or summarize project permissions, access restrictions, consent or communication procedures, tool commands, setup, dependencies, testing or release workflows into the registry. Do not add migration commentary, operational checklists or historical references that do not establish an active identity or assignment. Record a missing assignment as unassigned, without attaching the project's work procedures to it.
 
 Keep those rules in their existing project instruction files and reference the files from the registry. Before checking a chat's metadata, reading its messages, sending a message or delegating work, read the applicable project instructions, including any relevant scoped instructions already identified there. Removing a duplicate from the registry does not remove or relax the original rule. If the required instructions cannot be read, report that limitation and ask how to proceed rather than assume permission. Do not infer access rights from an owner entry, project path or chat title.
 
@@ -36,11 +36,11 @@ When cleaning an existing registry, retain identities, assignment evidence and d
 
 ## Name owner chats
 
-Use `[M] <short project-identifying name>` for project managers and `[O] <area>` for domain owners. A manager title must identify the project or its subject even outside the project sidebar, for example `[M] Law` or `[M] Skill Care and Updates`. It need not reproduce a long project name verbatim. Domain titles can stay focused on the area, for example `[O] Criminal Law` or `[O] Rendering`, without repeating the project name.
+Use `[M] <short project-identifying name>` for project managers and `[O] <area>` for domain owners. A manager title must identify the project or its subject even outside the project sidebar, without reproducing a long project name verbatim. Domain titles can stay focused on the area without repeating the project name.
 
 Before appointing a manager or changing a manager title, obtain the user's approval of both the assignment and the exact title. Approval of an existing assignment does not authorize an unapproved title change. Reuse an exact title already approved for this action instead of asking again. Keep existing assignments and actual titles until a change is approved and verified; do not bulk-rename managers merely to adopt this standard.
 
-When proposing names, first consult the approved project label and nearby approved names in the same project. Match their language, spelling, length and abbreviation style; shorten words such as “Application” or “Law” only when the intended project or area remains clear. Do not treat an unapproved proposal or an old inconsistent title as a precedent. Record accepted labels, titles and their approval source in the registry, and reuse them in later naming decisions. An explicit naming exception takes precedence. A title alone does not establish identity or authority.
+When proposing names, first consult the approved project label and nearby approved names in the same project. Match their language, spelling, length and abbreviation style; abbreviate only when the intended project or area remains clear. Do not treat an unapproved proposal or an old inconsistent title as a precedent. Record accepted labels, titles and their approval source in the registry, and reuse them in later naming decisions. An explicit naming exception takes precedence. A title alone does not establish identity or authority.
 
 ## Contact the recorded owner
 
