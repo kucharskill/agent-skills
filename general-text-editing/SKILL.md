@@ -23,7 +23,7 @@ For an existing text, default to a light edit. Keep the author's voice, register
 
 Use guidance from the following helpers only where it fits the context and language of the text. Apply general principles of clarity, specificity, rhythm, and structure across languages. Match word lists, idioms, syntax, and punctuation advice to the target language and register.
 
-- `$humanizer-pl` for Polish calques, idioms, syntax, and characteristic phrasing. [Source](https://github.com/mateuszkozlowski/codex-humanizer-pl)
+- For any Polish writing or editing task, including routine proofreading and email editing, you MUST read `$humanizer-pl` before drafting or revising the text. Apply its guidance selectively, especially for Polish calques, idioms, syntax and phrasing. [Source](https://github.com/mateuszkozlowski/codex-humanizer-pl)
 - `$avoid-ai-writing` for a selective audit of repetitive or formulaic language. [Source](https://github.com/conorbronsdon/avoid-ai-writing)
 - `$humanizer:humanizer` (also listed as `$humanizer` in standalone installs) for structural patterns and voice matching when a deeper edit is in scope. [Source](https://github.com/blader/humanizer)
 
