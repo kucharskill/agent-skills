@@ -1,6 +1,0 @@
-interface:
-  display_name: "Animated Explainers"
-  short_description: "Plan and verify explanatory animations and teaching walkthroughs"
-
-policy:
-  allow_implicit_invocation: true

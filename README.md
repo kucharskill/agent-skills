@@ -13,7 +13,7 @@ Reusable, discipline-independent skills for agents that support SKILL.md instruc
 | [Standardize Agent Layout](standardize-agent-layout/SKILL.md) | Set up and gradually migrate shared agent instructions and skills across coding clients | Experimental |
 | [Project Structure Standards](project-structure-standards/SKILL.md) | Create a local Codex project or choose consistent names and paths for assets, prototypes, runs and releases. | Experimental |
 | [General Text Editing](general-text-editing/SKILL.md) | Draft and edit prose while preserving the author's voice, meaning, and precise terminology | Experimental |
-| [Animated Explainers](animated-explainers/SKILL.md) | Create explanatory animations, short videos and teaching walkthroughs | Experimental |
+| [Code Animation](code-animation/SKILL.md) | Create animations, videos, explainers and teaching walkthroughs with code | Experimental |
 | [Reverse Engineering](reverse-engineering/SKILL.md) | Verify authorized software behavior and local file formats using reproducible evidence | Task-based selection |
 | [Games and 3D](games-and-3d/SKILL.md) | Build games, procedural models, interactive scenes and simulations | Task-based selection |
 | [Read ChatGPT from Codex](read-chatgpt-chats/SKILL.md) | Read a specific conversation in your own ChatGPT account using its original link or ID | Task-based selection |
@@ -102,13 +102,13 @@ The helper uses Node.js built-ins without npm dependencies. Markdown preview loa
 
 Run the synthetic helper checks with `node tests/email-handling.cjs`. They generate test HTML under `.tmp/` without accessing a mailbox or sending messages.
 
-## Animated Explainers
+## Code Animation
 
-Use [`$animated-explainers`](animated-explainers/SKILL.md) to create or revise an animation or interactive simulation with a specific teaching or assessment goal.
+Use [`$code-animation`](code-animation/SKILL.md) to create or revise animations and videos written as code, such as launch films, motion graphics, title cards, captions and explainers. It replaces `$animated-explainers`. If you installed the earlier skill, remove its folder after installing this one.
 
-> Use $animated-explainers to make a 30-second silent MP4 showing how a pulley changes the direction of a force. Keep the rope and load in view and label each change as it happens.
+> Use $code-animation to make a 30-second silent MP4 showing how a pulley changes the direction of a force. Keep the rope and load in view and label each change as it happens.
 
-Ask for interactive HTML when learners should control the steps themselves. General questions, tool comparisons and unrelated games, animations or simulations fall outside this skill's scope.
+Ask for interactive HTML when learners should control the steps themselves. General questions, tool comparisons, games and footage from generative video models fall outside this skill's scope.
 
 > Build an interactive 3D lesson about a two-speed fan. Show its controls and blades side by side. Let learners select low speed, then high speed, then stop. Check the sequence and let them reset the exercise.
 
@@ -129,7 +129,7 @@ The agent reports a missing system tool only when a selected skill needs it for 
 
 HyperFrames includes guides for [explainers](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/explainer.md), [3D scenes](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/3d.md), [storyboards](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/storyboard.md), [story structure](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/story.md) and [review](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/review.md). These come with the skill.
 
-For spatial explanations, use the relevant [Games and 3D](games-and-3d/SKILL.md) specialists. Games and 3D owns scene architecture, input, state and performance; Animated Explainers owns narrative, teaching and timing.
+For spatial explanations, use the relevant [Games and 3D](games-and-3d/SKILL.md) specialists. Games and 3D owns scene architecture, input, state and performance; Code Animation owns narrative, teaching and timing.
 
 ### Privacy and audio
 
@@ -141,7 +141,7 @@ These are outside the installation check. Choose [`hyperframes-registry`](https:
 
 ## Games and 3D
 
-Use this parent for a playable game, procedural model, interactive scene or simulation, including educational games. Keep input and application state independent of render timing. Select only helpers needed by the existing engine and renderer. An investigation of an existing game belongs to Reverse Engineering; an explanation-led film belongs to Animated Explainers.
+Use this parent for a playable game, procedural model, interactive scene or simulation, including educational games. Keep input and application state independent of render timing. Select only helpers needed by the existing engine and renderer. An investigation of an existing game belongs to Reverse Engineering; an animated film or explainer belongs to Code Animation.
 
 ### Shared implementation helpers
 
@@ -209,7 +209,7 @@ Licensed under the [MIT License](LICENSE).
 | Parent | Primary result | Shared helpers |
 | --- | --- | --- |
 | games-and-3d | Build or debug a game, 3D model, interactive scene or simulation | Selected Unity, Three.js and XState v5 specialists |
-| animated-explainers | Explanatory animation, film or teaching walkthrough | HyperFrames and explainer helpers; 3D specialists as needed |
+| code-animation | Animation, film, explainer or teaching walkthrough made with code | HyperFrames and explainer helpers; 3D specialists as needed |
 | reverse-engineering | Evidence about existing software, games or formats | REA, Craft Anything and REA Games |
 
 All three parents allow implicit invocation based on the requested task. Their optional helpers remain explicit-only and are selected through their $ identifiers. Select the parent by the requested result, not the rendering technology or the fact that the subject is a game. Shared helpers have one maintained installation. Install each desired parent separately; shared helper skills remain optional.

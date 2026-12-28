@@ -7,9 +7,9 @@ description: Investigate existing software, games and data formats through repro
 
 ## Boundary with building and explaining
 
-For handoffs, look up `games-and-3d` in the 3D category and `animated-explainers` in Animation, or use their native names.
+For handoffs, look up `games-and-3d` in the 3D category and `code-animation` in Animation, or use their native names.
 
-Investigating an existing game belongs here, including its observed behavior, traces, packages and formats. Building a new game or interactive 3D scene belongs to $games-and-3d. Producing an explanation, teaching animation or walkthrough belongs to $animated-explainers. Pass verified findings between these tasks as evidence with coverage limits. A request to investigate does not authorize reconstruction or production.
+Investigating an existing game belongs here, including its observed behavior, traces, packages and formats. Building a new game or interactive 3D scene belongs to $games-and-3d. Producing an explanation, teaching animation or walkthrough belongs to $code-animation. Pass verified findings between these tasks as evidence with coverage limits. A request to investigate does not authorize reconstruction or production.
 
 The RE deliverable is an evidence report, validated format or bounded compatibility result. For a mixed request, hand off verified findings, artifact versions, uncertainty and acceptance cases to $games-and-3d before implementation. Development and debugging of the user's own game, engine, scenes or gameplay remain with that skill unless a specific investigation of existing artifacts is required.
 

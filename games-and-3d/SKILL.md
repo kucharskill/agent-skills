@@ -1,6 +1,6 @@
 ---
 name: games-and-3d
-description: Build, revise and debug games, 3D models, interactive scenes and simulations, including educational games. Covers gameplay, geometry, input, state and performance in the project's engine. Route investigation of existing software artifacts or undocumented formats to reverse-engineering, and explanation-led films to animated-explainers.
+description: Build, revise and debug games, 3D models, interactive scenes and simulations, including educational games. Covers gameplay, geometry, input, state and performance in the project's engine. Route investigation of existing software artifacts or undocumented formats to reverse-engineering, and animated films or explainers to code-animation.
 ---
 
 # Games and 3D
@@ -9,7 +9,7 @@ description: Build, revise and debug games, 3D models, interactive scenes and si
 
 Build the requested playable or interactive artifact using the project's existing engine and renderer. Establish the target platform, input methods, expected interactions and acceptance criteria from the request and current project. Do not select Three.js solely because this skill lists it.
 
-Use $animated-explainers for a narrative, storyboard, explainer film or teaching layer. Use $reverse-engineering for evidence about an existing application, game or file format. A request to build does not authorize inspecting another product, and inspection does not authorize rebuilding it. Mixed tasks can use more than one parent with a clear deliverable for each.
+Use $code-animation for a narrative, storyboard, explainer film or teaching layer. Use $reverse-engineering for evidence about an existing application, game or file format. A request to build does not authorize inspecting another product, and inspection does not authorize rebuilding it. Mixed tasks can use more than one parent with a clear deliverable for each.
 
 The deliverable here is working game code, a model, scene or simulation and its checks. Development and debugging of the user's own project remain here. When implementation depends on an investigation, consume the RE report with its artifact versions, uncertainty and acceptance cases; do not treat an unverified hypothesis as a production requirement. Keep investigation and implementation as separate work items.
 

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Code Animation"
+  short_description: "Create animations, videos and explainers with code"
+
+policy:
+  allow_implicit_invocation: true
