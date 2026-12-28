@@ -21,12 +21,12 @@ For an existing text, default to a light edit. Keep the author's voice, register
 
 ## Supplementary skills
 
-Use guidance from the following installed helpers only where it fits the context and language of the text. Apply general principles of clarity, specificity, rhythm, and structure across languages. Match word lists, idioms, syntax, and punctuation advice to the target language and register.
+Use guidance from the following helpers only where it fits the context and language of the text. Apply general principles of clarity, specificity, rhythm, and structure across languages. Match word lists, idioms, syntax, and punctuation advice to the target language and register.
 
 - `$humanizer-pl` for Polish calques, idioms, syntax, and characteristic phrasing. [Source](https://github.com/mateuszkozlowski/codex-humanizer-pl)
 - `$avoid-ai-writing` for a selective audit of repetitive or formulaic language. [Source](https://github.com/conorbronsdon/avoid-ai-writing)
 - `$humanizer:humanizer` (also listed as `$humanizer` in standalone installs) for structural patterns and voice matching when a deeper edit is in scope. [Source](https://github.com/blader/humanizer)
 
-Keep this parent available for task-based selection. Select helpers explicitly by their full $ identifier. Check each selected helper directly at its installed path, including its SKILL.md name, source and boolean `policy.allow_implicit_invocation: false` in agents/openai.yaml. If the policy is missing, conflicting or unverifiable, report the maintenance issue, skip that helper and continue with this skill's editing rules. Read the SKILL.md of every helper you select. Use the source link to distinguish skills with similar names. Follow the user's instructions and the editing rules above when a helper suggests adding details, changing terminology, or rewriting beyond the agreed scope.
+Choose only helpers relevant to the task. Prefer the links and reading instructions supplied by the active skill provider. If you opened this skill locally and the provider lists it, consult its catalog entry for related skills. Otherwise, look up the helper in the native skill catalog by its identifier above. Use the source links to distinguish similar names.
 
-When using this skill, check which of the listed helpers are installed. If any are missing, ask the user once per task whether to install them and name every missing helper. Install only the helpers the user explicitly approves. Continue with this skill's rules for work that can proceed while awaiting a reply or if the user declines.
+Read the selected helper's instructions before using it. If a helper is unavailable, continue with the editing rules above. Do not install optional helpers without the user's approval. Preserve the user's scope, facts, terminology and voice whenever a helper suggests a broader rewrite.
