@@ -7,24 +7,24 @@ description: Use when creating or revising an explanatory animation, short expla
 
 ## Choose helpers
 
-Check the four core helpers once per task. For interactive 3D lessons or exercises with state-dependent steps, also select only the relevant specialists below. Check installed skills, including those hidden from implicit discovery. Match each identifier to its source.
+Choose helpers by the requested output. Read only the instructions needed for that task. For example, an interactive HTML lesson can use `interactive-explainers` alone. For a rendered video, combine the relevant planning or animation guide with the renderer's instructions.
 
-If any core or selected specialist skills are missing, list **all of those missing skills together** and ask once per task which to install globally for the current user across projects. Install only explicitly approved skills. Continue with available resources while awaiting a reply or after a refusal. Skip the question when none are missing.
+Follow the related skill links and reading instructions supplied by the active provider. If you opened this file locally, check the provider's `animated-explainers` entry for related skills. If a link is unavailable, look up the helper in the native catalog by name without the leading `$`. Use the source links below to distinguish similar names.
 
-Once the user or the installation check confirms availability, explicitly invoke each relevant helper by its `$`-prefixed identifier and read its installed `SKILL.md`. Check the installed path, exact SKILL.md name, source and boolean `policy.allow_implicit_invocation: false` for every selected helper. If the policy is missing, conflicting or unverifiable, report the maintenance issue, leave that helper unused and continue unaffected work. Use only guidance that fits the requested output and the constraints below. Installation approval alone does not authorize production or additional dependencies.
+Read each selected helper before using it. Apply the local production rules below even when a helper recommends a different setup. If a helper is unavailable, continue with the available instructions and report any affected step. Do not prompt for or perform global installations as part of helper discovery.
 
 ### Core helpers
 
-- [`$hyperframes`](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) for local HTML timelines and video rendering. Under `references/`, consult `types/explainer.md` for teaching, `types/3d.md` for spatial scenes, `story.md` for narrative, `storyboard.md` for shot planning and `review.md` for playback checks.
-- [`$interactive-explainers`](https://github.com/obahareth/skills-public/tree/main/interactive-explainers) for an interactive HTML version when requested.
-- [`$video-explainer`](https://github.com/petergyang/video-explainer/tree/main/skills/video-explainer) for motion graphics, illustrated animation or Three.js scenes. Set `Voice: none` to omit narration or supply an existing audio file.
-- [`$explainer-video`](https://github.com/mhuot/explainer-video-skill/tree/main/skills/explainer-video) for production planning, scripting and quality checks only. Skip its setup and narration pipeline.
+- `$hyperframes` ([source](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes)) for local HTML timelines and video rendering. Under `references/`, consult `types/explainer.md` for teaching, `types/3d.md` for spatial scenes, `story.md` for narrative, `storyboard.md` for shot planning and `review.md` for playback checks.
+- `$interactive-explainers` ([source](https://github.com/obahareth/skills-public/tree/main/interactive-explainers)) for an interactive HTML version when requested.
+- `$video-explainer` ([source](https://github.com/petergyang/video-explainer/tree/main/skills/video-explainer)) for motion graphics, illustrated animation or Three.js scenes. Set `Voice: none` to omit narration or supply an existing audio file.
+- `$explainer-video` ([source](https://github.com/mhuot/explainer-video-skill/tree/main/skills/explainer-video)) for production planning, scripting and quality checks only. Skip its setup and narration pipeline.
 
 ### Shared 3D implementation
 
-For a spatial explanation, use only the relevant installed Three.js specialists through $games-and-3d when that parent is available. If it is not installed, read the needed installed specialist directly after checking its source and explicit-only policy; do not install another parent as a side effect. A teaching goal does not require Three.js: keep a simple HTML interaction or timeline when it explains the mechanism clearly.
+For a spatial explanation, consult `games-and-3d` or the provider's 3D category. Follow the relevant specialist links from `threejs-fundamentals` or look up a specialist directly. Prefer a simple HTML interaction or timeline when it clearly explains the mechanism.
 
-This skill owns narrative, storyboards, scene timing, readable labels and learner feedback. $games-and-3d owns scene architecture, procedural models, input, application state and performance. An educational game belongs primarily to $games-and-3d; invoke this skill only for its explanation or lesson layer. Studying an existing game's implementation belongs to $reverse-engineering.
+Use this skill for narrative, storyboards, scene timing, readable labels and learner feedback. Use `games-and-3d` for scene architecture, procedural models, input, application state and performance. For educational games, apply this skill only to the explanation or lesson. Use `reverse-engineering` to study an existing game's implementation.
 
 ## Local production
 
