@@ -38,7 +38,9 @@ When cleaning an existing registry, retain identities, assignment evidence and d
 
 Use `[M] <short project-identifying name>` for project managers and `[O] <area>` for domain owners. A manager title must identify the project or its subject even outside the project sidebar, without reproducing a long project name verbatim. Domain titles can stay focused on the area without repeating the project name.
 
-Before appointing a manager or changing a manager title, obtain the user's approval of both the assignment and the exact title. Approval of an existing assignment does not authorize an unapproved title change. Reuse an exact title already approved for this action instead of asking again. Keep existing assignments and actual titles until a change is approved and verified; do not bulk-rename managers merely to adopt this standard.
+Before appointing a project manager, obtain the user's approval of both the assignment and the exact title. Do not bulk-rename managers merely to adopt this standard.
+
+Before renaming any existing owner or manager chat, check its current title. If it already matches, skip the rename. Otherwise, show the user `current title → proposed title` and wait for explicit approval before attempting the change. An appointment alone does not authorize a rename. If the user already requested or approved that exact change, proceed without asking again.
 
 When proposing names, first consult the approved project label and nearby approved names in the same project. Match their language, spelling, length and abbreviation style; abbreviate only when the intended project or area remains clear. Do not treat an unapproved proposal or an old inconsistent title as a precedent. Record accepted labels, titles and their approval source in the registry, and reuse them in later naming decisions. An explicit naming exception takes precedence. A title alone does not establish identity or authority.
 
@@ -67,7 +69,9 @@ Include the chosen reply destination in the message. To request a return, explic
 
 Update this single registry when the user appoints, creates, replaces or renames an owner, or when an attempted use reveals an outdated assignment. This is event-driven maintenance, not a background schedule. A normal task sent to an owner does not change their assignment.
 
-After the authorized action, verify the resulting chat ID, host, project and title; update the entry before reporting completion. Keep the prior entry until a replacement is approved and verified. For a rename that the app refuses, preserve the actual title, record the expected title and explain the limitation. Do not bypass the app's restriction or create a replacement solely to change the title.
+After the authorized action, verify the resulting chat ID, host, project and title; update the entry before reporting completion. Keep the prior entry until a replacement is approved and verified.
+
+If setting an initial title or renaming a chat fails, leaves the wrong title, or cannot be verified, tell the user promptly. Give the intended title, the observed title if available, the known reason and any manual step needed. Record the actual and expected titles separately and flag any uncertainty. Do not bypass the app's restriction or create a replacement solely to change the title. After a manual rename, verify the title and clear the resolved issue in the registry.
 
 Preserve unrelated concurrent registry edits. Keep the registry's established local Git history, but do not append an archive of superseded assignments to the live list. If the registry cannot be saved, report that the change is not yet durably registered.
 
