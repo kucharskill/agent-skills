@@ -13,61 +13,37 @@ Use $animated-explainers for a narrative, storyboard, explainer film or teaching
 
 The deliverable here is working game code, a model, scene or simulation and its checks. Development and debugging of the user's own project remain here. When implementation depends on an investigation, consume the RE report with its artifact versions, uncertainty and acceptance cases; do not treat an unverified hypothesis as a production requirement. Keep investigation and implementation as separate work items.
 
-## Select installed specialists
+## Choose specialists
 
-Select only helpers required for the current work. Check each selected helper's installed path, SKILL.md name, source and agents/openai.yaml boolean policy.allow_implicit_invocation: false. Explicitly invoke its full $ identifier and read its instructions. Missing or conflicting policy is a maintenance issue; leave that helper unused and continue unaffected work. List all selected missing skills together once and request installation only when not already authorized. Do not install other skills or project dependencies as a side effect.
+Read the relevant guides before acting. Follow the active provider's related skill links, including those in the engine or asset guide. If you opened this file locally, check the provider's `games-and-3d` entry. If a link is unavailable, look up the exact name without the leading `$` in the native catalog. If a guide is missing, report the affected step and continue independent work. Do not prompt for global installations or add dependencies during discovery.
 
-Use the project's engine, renderer, model and asset tools for implementation. REA, Craft Anything, REA Games and binary-analysis helpers are not game-development defaults; route a concrete investigation to $reverse-engineering. Select tools by the requested result rather than the presence of the word "game" or "3D" in a tool name.
+Use the project's existing tools. Reserve REA, Craft Anything, REA Games and binary analysis for a separate investigation with a defined question.
 
-For plain Three.js, choose from CloudAI-X/threejs-skills, skills/<identifier>:
+### Three.js and application state
 
-- $threejs-fundamentals: scene, camera, transforms and lifecycle.
-- $threejs-geometry: procedural meshes, topology and reusable components.
-- $threejs-materials and $threejs-textures: surface response, UVs and image maps.
-- $threejs-lighting: lighting, shadow budgets and visible indicators.
-- $threejs-interaction: picking, input and accessible controls.
-- $threejs-animation: transitions and moving components.
-- $threejs-shaders: effects that built-in materials cannot express.
-- $threejs-postprocessing: measured effects with readable controls and labels.
-- $threejs-loaders and $threejs-asset-pipeline: requested asset import and validation.
-- $threejs-performance: measured CPU, GPU and memory bottlenecks.
-- $threejs-react-three-fiber: only an existing or explicitly requested React Three Fiber stack.
+Start with $threejs-fundamentals for the scene, camera, transforms and lifecycle. Select specialists for the task from its related skills (CloudAI-X/threejs-skills). For example:
 
-Use $xstate-v5 from statelyai/skills, skills/xstate-v5, for guarded transitions or complex sequences when XState v5 fits the project. Keep simple state in the existing model; the skill does not require adding XState. Shared specialists remain shared installations, not copies owned by each parent.
+- For imported assets, use $threejs-loaders and validate the assets with $threejs-asset-pipeline.
+- For picking and controls, use $threejs-interaction. Use $threejs-react-three-fiber only for an existing or explicitly requested React Three Fiber stack.
+- Measure bottlenecks with $threejs-performance before adding effects or optimizing geometry.
+
+Use $xstate-v5 from statelyai/skills for guarded transitions or complex sequences when XState v5 fits the project. Keep simple state in the existing model.
 
 ## Unity projects
 
-When Unity is the project's existing or requested engine, explicitly select only the installed specialists needed:
+Use $unity-cli for project operations, builds, tests and CLI discovery. Select $unity-pipeline for an authorized running Editor or development Player, $unity-package-management for UPM, and $fix-3d-physics-collisions for PhysX collisions, triggers or raycasts. Check the required Editor version before diagnosing physics.
 
-- $unity-cli for project operations, builds, tests and CLI discovery.
-- $unity-pipeline for an authorized running Editor or development Player, scenes, C# evaluation and Play Mode.
-- $unity-package-management for UPM package discovery and authorized changes.
-- $fix-3d-physics-collisions for PhysX collisions, triggers and raycasts; check its required Editor version before use.
-
-Prefer the official Unity CLI where it supports the needed operation. Follow the applicable global CLI/MCP selection rules for other routes. Verify the target project and Editor before operations that depend on a live session. Installing these skills does not authorize installing com.unity.pipeline, an Editor, UPM packages or MCP integrations, or changing another project. If a specialist requests a missing prerequisite, report the affected step and continue independent work within existing authorization. Keep upstream skill files unchanged and check their explicit-only policy as above.
+Prefer the official Unity CLI where it supports the operation. Follow applicable CLI and MCP selection rules. Verify the target project and Editor before live operations. Reading a guide does not authorize installing com.unity.pipeline, an Editor, UPM packages or MCP integrations, or changing another project. Report missing prerequisites and continue independent work within existing authorization.
 
 ## Blender assets
 
-For Blender asset work, start with $blender-core from EL4CTEO/blender-skills to check the environment and choose the next stage. Explicitly invoke only the installed specialists needed:
-
-- $blender-hardsurface-modeling for detailed mechanical forms and hard-surface meshes.
-- $blender-pbr-materials for physically based material setup.
-- $blender-retopology-uv for topology refinement and UV layouts.
-- $blender-texture-baking for baking maps to delivery meshes.
-- $blender-lighting-lookdev for lighting and material look development.
-- $blender-camera-framing for camera placement and composition.
-- $blender-rendering for render setup and output checks.
-- $blender-animation for requested animation and motion checks.
-- $blender-geometry-nodes for procedural graphs, socket checks and evaluated geometry.
-- $blender-game-optimization for geometry budgets, optimization measurements and static LODs.
-- $blender-export-pipelines for export and independent reimport checks.
-- $blender-asset-qa for geometry, UV, material and delivery checks.
+Start with $blender-core from EL4CTEO/blender-skills to check the environment and select the next stage. Follow its specialist links for modeling, materials, animation and rendering. For game delivery, check budgets with $blender-game-optimization, inspect the mesh with $blender-asset-qa and verify the exported asset with $blender-export-pipelines. Keep helpers on the same source revision.
 
 Use the existing Blender through `chub blender --background`, calling a specialist's Python script or importing its `run()` inside Blender's bpy environment. Before importing helpers in your own process, set `sys.dont_write_bytecode = True` to avoid writing __pycache__ into installed skill directories; preserve any existing cache and leave upstream files unchanged. The optional host runner expects one executable path, not the command string `chub blender`; do not let auto-discovery choose a different installation. Separate processes do not share unsaved state: save and pass the working .blend between stages. Run export reimport checks in a separate disposable process because they replace its scene.
 
 Check the tool's JSON as well as the process exit code: `ok` means execution completed; `pass` is the check result. Budget presets and memory or draw-call estimates are guidance, not project limits or engine profiling. Static LOD checks do not validate rigs or morph targets. The audited sample covered procedural geometry, static LOD, asset QA and a static GLB round trip; it did not establish animation, rig, FBX/USD or GPU-render compatibility. Review-shot PNGs require a working rendering backend even without a window. Verify only the capabilities needed for the requested deliverable and state remaining gaps.
 
-Keep the Blender helpers on the coordinated source version, use their explicit-only checks above and preserve upstream files. This route does not require installing a Blender MCP, wrapper, another Blender or any of the other package skills.
+Preserve upstream files. This route does not require installing a Blender MCP, wrapper, another Blender or any of the other package skills.
 
 ## Build and verify
 
