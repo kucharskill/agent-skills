@@ -23,23 +23,31 @@ Otherwise, make routine fixes in the active version. Before a major UI or archit
 
 Use this route only when the user requests a new project. Read the [naming guide](references/naming.md) for the layouts and examples. Reuse explicit answers and applicable local instructions. Ask for the missing decisions in order, one short question at a time. Never interpret silence as a choice.
 
-1. **Layout.** Ask whether to use the AYON-inspired layout. Offer shared assets, separate prototypes, runs and releases (`ayon`) or a minimal starting folder (`basic`). Both include root-level `.tmp/` and project instructions. If the user means a live AYON deployment, use its configured templates and clarify any required server work separately.
+1. **Purpose and layout.** Follow the discussion below. If the user already specified an exact tree, respect it.
 2. **Name.** Ask for the project name. Preserve the display name. Suggest a short, stable folder name independent of the current technology.
 3. **Location.** Ask where to create it. Show the proposed absolute destination using the user's project base when known. Distinguish a parent directory from the exact project root. Append the folder name only to a parent.
 4. **Git.** Ask whether to initialize a local Git repository. This choice is independent of the layout.
 5. **Identity.** Ask which project identity to use, even without Git. Offer identities defined in the user's instructions. Use the selected identity's configured author details when Git is enabled. Ask for missing details only if needed. Keep personal contact data out of shared templates.
 
+### Discuss the structure
+
+- Start with the outcome. Ask what the user wants to produce or learn if unclear. Ask about inputs, repeated work, comparisons or retained outputs only when the answer would change the tree. Never infer the purpose from a project name or file extension alone.
+- Recommend one category by primary outcome. For software, start with the [software variant](templates/software/default.md). For research and analysis, consider the [research default](templates/research/default.md), [AI content evaluation](templates/research/ai-content-generation.md) or [experimental AYON-inspired layout](templates/research/experimental-ayon.md). Read the relevant variant and check for additional variants in that category. Scripts can support research. A framework can determine the software layout.
+- Adapt, combine or omit folders to fit the discussion. If neither category fits, propose an individual tree without forcing a category. Honor an explicit minimal layout. Separate a live AYON deployment from local folder setup.
+- Show a concrete directory tree with the project name, AGENTS.md, .tmp/ and short folder purposes in the user's language. Explain any adaptation. List future options separately. Redraw the full tree after meaningful revisions. Obtain approval for the current proposal before writing. Reuse an already approved tree.
+- After verifying a customized project, assess whether the arrangement solves a recurring problem beyond this project. If so, propose a reusable variant with its category, distinguishing use case and anonymized tree. Prefer extending a close match over duplicating it. Wait for separate explicit approval before saving any template through the applicable skill maintenance workflow. Keep private details local.
+
 ### Prepare and verify
 
 - Check the target, applicable instructions and existing repository boundaries. Flag an unintended nested repository or an unexpected link target before writing. When the destination already contains work, report the collision and ask how to proceed. Preserve existing files, configuration and history.
-- For a new root under an existing parent, run [create-root.mjs](scripts/create-root.mjs) with Node.js. Pass the selected layout and the absolute destination as separate arguments. The helper creates only the root and layout directories. It returns the root, folder names and a Codex link. This example runs from the skill directory.
+- For a new root under an existing parent, run [create-root.mjs](scripts/create-root.mjs) with Node.js. Use basic for the minimal tree, ayon for the unchanged experimental layout, or custom followed by the absolute destination and each approved relative directory as a separate argument. Use forward slashes for nested paths. Parents and .tmp/ are automatic. Omit files and folders that a framework will generate. The helper creates only the root and layout directories. It returns the root, folder names and a Codex link. This example runs from the skill directory.
 
   ```sh
-  node scripts/create-root.mjs ayon "/path/to/projects/road-safety"
+  node scripts/create-root.mjs custom "/path/to/projects/field-study" data/raw analysis results
   ```
 
 - If Node.js is unavailable, create the same directories with exclusive creation. For an explicitly chosen existing empty directory, recheck emptiness including hidden entries and create only the required children. After any error inspect what exists before continuing. Never clean up an unfamiliar directory.
-- Write a short `AGENTS.md` in the project language. Record the name, purpose if supplied, identity label, Git choice, selected layout and applicable naming examples from the guide. Identify the shared sources, the location of retained trials and the disposable `.tmp/`. Include a brief reminder to consult `$project-structure-standards` before major prototype changes or when the user requests a separate runnable version. Keep a basic project minimal. Reuse existing conventions and avoid copying global rules.
+- Write a short `AGENTS.md` in the project language. Record the name, purpose if supplied, identity label, Git choice, category if applicable, agreed layout and applicable naming examples from the guide. Where relevant, identify shared sources and retained trials. Explain the disposable `.tmp/`. Include a brief reminder to consult `$project-structure-standards` before major prototype changes or when the user requests a separate runnable version. Keep a basic project minimal. Reuse existing conventions and avoid copying global rules.
 - With Git enabled, initialize only the intended root, check the repository top level, and fill missing local `user.name` and `user.email` from the chosen identity. Preserve existing values and global settings. Exclude root `/.tmp/` from tracking. Follow the user's history policy. With Git disabled, skip Git commands. Project creation alone does not request remote setup or publication.
 - Verify the absolute root, directories, project instructions and requested Git settings. Keep temporary checks inside the project's `.tmp/`.
 

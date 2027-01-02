@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Structure Standards"
-  short_description: "Set up projects and choose consistent names and paths"
+  short_description: "Design and review a project tree before creating it"
   default_prompt: "Use $project-structure-standards to set up a new local project in Codex."

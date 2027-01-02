@@ -6,10 +6,31 @@ const layouts = {
   ayon: ['.tmp', 'assets', 'prototypes', 'runs', 'releases'],
 };
 
+function customFolders(paths) {
+  const folders = new Map([['.tmp', '.tmp']]);
+  for (const path of paths) {
+    let current = '';
+    for (const part of path.split('/')) {
+      if (!part || /[<>:"|?*\\\x00-\x1f]|[ .]$/.test(part) ||
+          /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(part) ||
+          /^\.git$/i.test(part) || (!current && /^agents\.md$/i.test(part))) {
+        throw new Error('Invalid project directory: ' + path);
+      }
+      current = current ? current + '/' + part : part;
+      const key = current.toLowerCase();
+      if (folders.has(key) && folders.get(key) !== current) {
+        throw new Error('Inconsistent folder case: ' + current);
+      }
+      folders.set(key, current);
+    }
+  }
+  return [...folders.values()];
+}
+
 function createRoot(args) {
-  const [layout, destination] = args;
-  if (args.length !== 2 || !Object.hasOwn(layouts, layout)) {
-    throw new Error('Usage: node create-root.mjs <basic|ayon> <absolute-project-directory>');
+  const [layout, destination, ...paths] = args;
+  if (args.length < 2 || (layout !== 'custom' && (paths.length || !Object.hasOwn(layouts, layout)))) {
+    throw new Error('Usage: node create-root.mjs <basic|ayon|custom> <absolute-project-directory> [folders...]');
   }
   const windows = process.platform === 'win32';
   if (!isAbsolute(destination) || (windows && !/^[a-z]:[\\/]/i.test(destination))) {
@@ -36,8 +57,8 @@ function createRoot(args) {
   }
 
   // Exclusive creation protects existing projects, even if they look empty.
+  const folders = layout === 'custom' ? customFolders(paths) : layouts[layout];
   mkdirSync(root);
-  const folders = layouts[layout];
   for (const folder of folders) mkdirSync(join(root, folder));
   const encoded = encodeURIComponent(root).replace(/[!'()*]/g,
     char => '%' + char.charCodeAt(0).toString(16).toUpperCase());

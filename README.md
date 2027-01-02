@@ -51,7 +51,7 @@ A public `/share/` link cannot identify the private original. If the conversatio
 
 > Use $project-structure-standards to create a new project for a training video.
 
-Choose a minimal layout or a local layout inspired by AYON. The skill asks for the missing setup details, including the destination, Git preference and project identity. Its optional Node.js helper creates a new folder and returns a link to open it in Codex.
+Describe the intended outcome and review a proposed folder tree. Adapt a software or research variant, request a minimal folder, or design a custom layout. Reusable variations can be saved with separate approval. The skill asks for the missing setup details, including the destination, Git preference and project identity. Its optional Node.js helper creates a new folder and returns a link to open it in Codex.
 
 For naming advice, try “Where should I keep a new camera test for the same prototype?” The skill suggests a path without changing existing files.
 

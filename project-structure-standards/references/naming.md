@@ -2,7 +2,9 @@
 
 Follow existing project conventions and tool-required names first. Use these defaults for new work. A project keeps its name when the implementation changes.
 
-## Choose a layout
+## Layout examples
+
+Use the approved project tree for placement. Adapt the examples below to the project. Apply numbering only to workflows that use these conventions.
 
 **Basic** starts with `AGENTS.md` and `.tmp/`. Organize the actual work by subject, product or existing framework. A course can keep `materials/<course>/<lesson>/` and `analyses/`. A library can keep `src/` and `tests/`. Add a directory when there is a reason to use it.
 
