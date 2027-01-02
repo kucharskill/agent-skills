@@ -1,6 +1,6 @@
 # Research and analysis
 
-Use when the outcome is evidence, an assessment or a report. A typical study uses:
+Use when the outcome is evidence, an assessment or a report. For a small comparison, start with criteria.md and findings.md. Add sources/ when collecting multiple source files. A study with separate datasets, analyses and reports can use:
 
 - data/ for original inputs
 - analysis/ for working notes, calculations or scripts
