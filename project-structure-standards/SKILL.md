@@ -26,7 +26,7 @@ Use this route only when the user requests a new project. Read the [naming guide
 1. **Purpose and layout.** Follow the discussion below. If the user already specified an exact tree, respect it.
 2. **Name.** Ask for the project name. Preserve the display name. Suggest a short, stable folder name independent of the current technology.
 3. **Location.** Ask where to create it. Show the proposed absolute destination using the user's project base when known. Distinguish a parent directory from the exact project root. Append the folder name only to a parent.
-4. **Git.** Ask whether to initialize a local Git repository. This choice is independent of the layout.
+4. **Tools.** Recommend a small toolset alongside the tree using the criteria below. Confirm whether to initialize local Git independently of the layout.
 5. **Identity.** Ask which project identity to use, even without Git. Offer identities defined in the user's instructions. Use the selected identity's configured author details when Git is enabled. Ask for missing details only if needed. Keep personal contact data out of shared templates.
 
 ### Discuss the structure
@@ -37,6 +37,14 @@ Use this route only when the user requests a new project. Read the [naming guide
 - Decide whether each item needs a file or a directory. For a self-contained topic, prefer a single Markdown file. Use a directory for multiple related files, attachments or an existing tool convention. Keep required directories such as .tmp/ and defer speculative ones. For example, start with findings.md and propose findings/README.md plus supporting files when evidence accumulates. Before moving an existing file, identify affected references and get approval.
 - Show a concrete file and directory tree with the project name, AGENTS.md, .tmp/ and short descriptions in the user's language. Explain any adaptation. List future options separately. Redraw the full tree after meaningful revisions. Obtain approval for the current proposal before writing. Reuse an already approved tree.
 - After verifying a customized project, assess whether the arrangement solves a recurring problem beyond this project. If so, propose a reusable variant with its category, distinguishing use case and anonymized tree. Prefer extending a close match over duplicating it. Wait for separate explicit approval before saving any template through the applicable skill maintenance workflow. Keep private details local.
+
+### Recommend tools
+
+Check existing project preferences, the local tool registry if present, and availability. Explain each recommendation in terms of actual work. Distinguish tools useful now from those worth adding later, with a specific trigger. Preserve existing choices. Obtain explicit approval before configuring any new tool, creating records or indexing content. Approval of a tree alone does not grant this permission.
+
+- Git: recommend local history for evolving code, documentation or comparisons. Default to one working directory. Suggest additional worktrees only for a concrete need such as concurrent changes on separate branches.
+- Beads (bd): suggest persistent tracking for multiple interdependent tasks, blockers or handoffs across sessions. A short checklist can cover a small independent task.
+- Basic Memory: consider registering a knowledge base for a large or growing document collection when cross-document retrieval or recurring synthesis is useful. For a few easily navigable files, defer it. Agree on the document scope before indexing.
 
 ### Prepare and verify
 
